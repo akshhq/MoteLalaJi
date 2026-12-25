@@ -6,17 +6,17 @@ A responsive, static saree catalogue for the Jahangirpuri showroom. Visitors can
 
 Open the website through a local HTTP server so every page shares the same browser storage. With Python installed, run `python -m http.server 8080 --bind 127.0.0.1` and visit [the home page](http://127.0.0.1:8080/).
 
-The committed HTML files are ready for static hosting at the root of a domain or in a subdirectory. Keep the root HTML files, app.js, frame.js, catalog.js, style.css, assets/ and products/ together. The home page is index.html. No build step is required on the server.
+The committed HTML files are ready for static hosting at the root of a domain or in a subdirectory. Keep the root HTML files, app.js, frame.js, spin.js, catalog.js, style.css, assets/ and products/ together. The home page is index.html. No build step is required on the server.
 
 To package the public files from PowerShell, use
 
 ```powershell
-Compress-Archive -Path *.html,app.js,frame.js,catalog.js,style.css,assets,products -DestinationPath Mote-Lala-Ji-hosting.zip -Force
+Compress-Archive -Path *.html,app.js,frame.js,spin.js,catalog.js,style.css,assets,products -DestinationPath Mote-Lala-Ji-hosting.zip -Force
 ```
 
 ## Pages
 
-- [Home](index.html) and [Six Moods](archive.html) introduce the showroom and collections.
+- [Home](index.html) includes the [full rack](index.html#rack) with the same search, filters and product grid as [The Rack](rack.html). Both use the template in frame.js. [Six Moods](archive.html) introduces the collections.
 - [Try the Look](looks.html), [Pick a Silk](silks.html), [The Rack](rack.html) and [Bridal](bridal.html) lead to individual product pages. A filtered catalogue can be shared with a link such as [Kanchipuram](rack.html?style=Kanchipuram).
 - [The Muse](muse.html), [Film](film.html) and [Reels](reels.html) feature the visual stories. Video and the separate soundtrack load on playback.
 - [The Weave](weave.html) compares up to three silks. The [wishlist](wishlist.html) stores product IDs in this browser on this device. [Visit the Store](store.html) includes the address and directions.
@@ -32,4 +32,10 @@ Edit [catalog.js](catalog.js) as the single source of product and contact detail
 4. A story title adds a product to the Muse edit. Include matching portrait files in assets/stories named lotus.webp and lotus-detail.webp. Each mood in shop.moods uses a label, a portrait ID and a style or tag. The shop.reels entries correspond to numbered MP4 clips and WebP covers in assets/media.
 5. Run `node build-pages.cjs` from the repository root. This validates the catalogue and regenerates the product HTML and metadata. It requires only Node.js. Run `node check-catalog.cjs` for validation alone. Commit catalog.js, the generated pages and changed assets together.
 
-Shared navigation, footer and contact links live in frame.js. Product markup is maintained in build-pages.cjs. Site interactions and responsive styling live in app.js and style.css.
+## Styled rotation
+
+The heart on the photo and the wishlist button control the same saved item. On supported sarees, drag the Styled photo horizontally or use the arrow buttons or keyboard to turn the outfit in 45° steps. The extra WebP loads on interaction. The sample angles are generated illustrations and can vary in detail.
+
+For a new saree, optionally add assets/spins/lotus.webp before regenerating the pages. Use a transparent horizontal strip of eight equally sized frames (264 × 408 pixels each, 2112 × 408 total). Start facing forward, turn toward the right of the image, show the back in frame five and continue around to the left. Keep the scale and baseline fixed. The viewer uses the original styled photo at 0°. Without the strip, the gallery keeps its static photos.
+
+Shared navigation, footer and contact links live in frame.js. Product markup is maintained in build-pages.cjs. Site interactions and responsive styling live in app.js, spin.js and style.css.

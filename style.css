@@ -2381,3 +2381,120 @@ textarea {
     font-size: 13px;
   }
 }
+
+/* The full collection rail is shared between the landing page and the catalogue. */
+[data-page='index'] #rack {
+  scroll-margin-top: 0;
+  padding-top: clamp(36px, 4vw, 70px);
+}
+[data-page='index'] #rack .rail-window {
+  padding-block: clamp(42px, 4vw, 65px) clamp(60px, 5vw, 80px);
+}
+[data-page='index'] #rack .rail {
+  --item: clamp(120px, min(13vw, 22vh), 250px);
+}
+#photoHeart {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  z-index: 3;
+}
+#photoHeart .save {
+  color: var(--wine);
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: 0 3px 12px #61221012;
+}
+#photoHeart [aria-pressed='true'] {
+  background: #fff6f4;
+}
+.photo-stage {
+  position: relative;
+}
+.photo-stage.turned #productImage {
+  visibility: hidden;
+}
+#rotation {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  outline-offset: 0;
+  border-radius: 12px;
+}
+#rotation.turning {
+  cursor: grabbing;
+}
+.spin-crop {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  aspect-ratio: 264/408;
+  margin: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px #4d321327);
+}
+.turned .spin-crop {
+  display: block;
+}
+.spin-crop img {
+  max-width: none;
+  width: 800%;
+  height: 100%;
+  pointer-events: none;
+}
+.spin-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px auto -8px;
+  color: #705749;
+  user-select: none;
+}
+.spin-tools[hidden] {
+  visibility: hidden;
+}
+.spin-tools button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--wine);
+  border-radius: 50%;
+}
+.spin-tools button:hover {
+  background: #fff9;
+}
+.spin-tools svg {
+  width: 18px;
+}
+#rotateTip {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+#rotateTip span {
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 800;
+  border-right: 1px solid #80533845;
+  padding-right: 9px;
+}
+@media (max-width: 760px) {
+  #photoHeart {
+    top: 12px;
+    right: 12px;
+  }
+  #photoHeart .save {
+    width: 38px;
+  }
+  .spin-tools {
+    margin: 5px auto -8px;
+  }
+}

@@ -64,3 +64,10 @@ This is a product sheet for an Indian boutique website. Generate a matching REVE
 ## extras back
 
 This is a product sheet for an Indian boutique website. Generate a matching REVERSE VIEW contact sheet, photographed from behind, for the exact products in the reference. Keep identical image dimensions, grid, product placement, colors, matching motifs and materials, lighting, white backgrounds, and precise equal spacing. Exactly 3 columns x 3 rows of equal size cells. Show the BACK of each silk blouse, with open scooped embroidered back, tie strings and tassels. In the bottom row REPLACE jewelry with, left to right: ornate temple gold Indian waist belt ottiyanam laid in a horizontal curve, emerald green stone gold waist belt, pink stone gold waist belt. Do not crop or overlap. No text, no borders, no people.
+
+
+## Styled rotation sheets
+
+Use each pair of styled photos as references. Adapt this example to the two fabrics in each pair. Split the sheet into two eight-frame strips and export them as transparent WebP files for the Styled viewer.
+
+Produce a photorealistic 360 degree turntable contact sheet for two saree catalogue products. Tall portrait canvas 1:2 ratio, pure white background. Exactly 4 equal columns by 4 equal rows, 16 full-length photographs, no gutters or lines or captions, no text. Top TWO rows feature only the woman and cream lotus-pattern saree in reference one, bottom TWO rows only the woman and rust red leaf-pattern saree in reference two. Keep same faces, hair, skin, hands clasped at waist, saree fabric, colour, print, drape, and lighting as references. Each woman rotates in place in eight angles, exact same height in all cells, body facing same direction as face. Rows 1 and 3 left to right show straight front, 45 degrees facing toward screen right, profile facing right, 135 degrees rear three-quarter toward right. Rows 2 and 4 left to right show straight rear, rear three-quarter toward left, profile facing left, front three-quarter toward left. All 16 photos show the entire figure from hair to hem without cropping or overlap, with white space around each. No cast shadows.

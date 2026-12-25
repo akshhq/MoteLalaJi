@@ -78,3 +78,23 @@ document.querySelector('footer').innerHTML = `
     <div id="address"><h3><a href="${root}store.html">Visit the store</a></h3>${external(maps, shop.address)}${telephone}${socialLink}</div>
   </div>
   <div><span>© Mote Lala Ji · Sample catalogue</span><a href="#top">Back to top ↑</a></div>`;
+
+const rackSection = document.getElementById('rack');
+if (rackSection) {
+  const titleTag = page === 'index' ? 'h2' : 'h1';
+  rackSection.innerHTML = `
+        <small>The collection</small>
+        <${titleTag} class="title">Every silk, <em>on the rail.</em></${titleTag}>
+        <div class="filters"></div>
+        <div class="rack-tools">
+          <label
+            ><svg><use href="#search" /></svg
+            ><input type="search" placeholder="Search the rack" aria-label="Search the rack"
+          /></label>
+          <select aria-label="Filter by style" id="styles"></select>
+        </div>
+        <div class="rail-window"><div class="rail"></div></div>
+        <div class="controls" id="railNav" aria-live="polite"></div>
+        <div class="gallery" id="results"></div>
+      `;
+}

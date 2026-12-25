@@ -249,7 +249,7 @@ if ($('#storeInfo'))
     `<p>${shop.address}</p>${shop.hours ? '<p>' + shop.hours + '</p>' : ''}<div class="contact">${telephone}${socialLink}</div>${external(maps, 'Get directions ↗', 'pill')}`;
 if (page === 'wishlist') wishlist();
 if ($('[data-list]')) {
-  const list = page === 'index' ? stories.slice(0, 4) : page === 'silks' ? outfits : bridal;
+  const list = page === 'silks' ? outfits : bridal;
   deferImages($('[data-list]'), gallery(list));
 }
 const strips = {};
@@ -524,7 +524,7 @@ const filters = [
   'Zari & brocade',
   'Jewellery',
 ];
-if (page === 'rack') {
+if (rackSection) {
   $('#styles').innerHTML =
     '<option value="">All styles</option>' +
     [...new Set(products.flatMap((p) => [p.style, ...p.tags]))]
@@ -578,19 +578,31 @@ function setFilter(f, query = '') {
   const selected = $('.filters .active');
   if (selected) $('.filters').scrollLeft = selected.offsetLeft - 40;
 }
-if (page === 'rack') {
+if (rackSection) {
   $('.rail-window').onscroll = railButtons;
   $('.rack-tools input').oninput = renderRail;
   $('#styles').onchange = (e) => setFilter(e.target.value || 'All pieces');
   const params = new URLSearchParams(location.search);
   const initial = params.get('style');
-  setFilter(products.some((p) => matches(p, initial)) ? initial : 'All pieces', params.get('q') || '');
+  const startRack = () =>
+    setFilter(products.some((p) => matches(p, initial)) ? initial : 'All pieces', params.get('q') || '');
+  if (page === 'index' && location.hash !== '#rack' && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        startRack();
+      },
+      { rootMargin: '420px' },
+    );
+    observer.observe(rackSection);
+  } else startRack();
 }
 addEventListener('resize', () => {
   Object.values(strips).forEach((s) => {
     if (s.active) layout(s);
   });
-  if (page === 'rack') railButtons();
+  if ($('#railNav button')) railButtons();
   scrollEffects();
 });
 
@@ -802,6 +814,7 @@ if (page === 'product') {
   const group = products.filter((p) => p.kind === product.kind && p.id !== product.id);
   group.sort((a, b) => Number(b.style === product.style) - Number(a.style === product.style));
   $('#related').innerHTML = gallery(group.slice(0, 4));
+  $('#photoHeart').innerHTML = save(product);
   $('#heartControl').innerHTML = save(product)
     .replace('round save', 'save save-wide')
     .replace('</button>', '<span></span></button>');
@@ -875,7 +888,7 @@ if (page === 'product') {
   image.ontouchend = (e) => {
     const dx = e.changedTouches[0].clientX - down;
     if (Math.abs(dx) > 48 && views.length > 1)
-      showView(views[wrap(views.indexOf($('.viewChoice[aria-pressed=true]')) - Math.sign(dx), views.length)]);
+      views[wrap(views.indexOf($('.viewChoice[aria-pressed=true]')) - Math.sign(dx), views.length)].click();
   };
 }
 document.addEventListener('click', (e) => {

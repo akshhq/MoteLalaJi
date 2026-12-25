@@ -17,6 +17,7 @@ function pageFor(p) {
   const name = escape(p.name),
     style = escape(p.style),
     desc = escape(p.description);
+  const spin = p.color && fs.existsSync(path.join(__dirname, 'assets/spins', p.id + '.webp'));
   const views = [];
   if (p.color) views.push(['Styled', '-look']);
   views.push(['Front', '']);
@@ -40,6 +41,7 @@ ${marker}
   <script defer src="../catalog.js"></script>
   <script defer src="../frame.js"></script>
   <script defer src="../app.js"></script>
+  ${spin ? '<script defer src="../spin.js"></script>' : ''}
 </head>
 <body data-page="product" data-product="${p.id}">
   <header></header>
@@ -47,7 +49,26 @@ ${marker}
     <div class="trail"><a href="../rack.html">Catalogue</a><span>›</span><a href="../rack.html?style=${encodeURIComponent(p.style)}">${style}</a><span>›</span>${name}</div>
     <article class="piece">
       <div class="piece-photo">
-        <img id="productImage" src="${photo(views[0][1])}" fetchpriority="high" alt="${name} — ${views[0][0]}">
+        <div id="photoHeart"></div>
+        <div class="photo-stage">
+        <img draggable="false" id="productImage" src="${photo(views[0][1])}" fetchpriority="high" alt="${name} — ${views[0][0]}">
+        ${
+          spin
+            ? `<div id="rotation" data-sprite="../assets/spins/${p.id}.webp" role="slider" aria-label="Rotate ${name}" aria-describedby="rotateTip" tabindex="0" aria-valuemin="0" aria-valuemax="315" aria-valuenow="0" aria-valuetext="Front">
+          <div class="spin-crop"><img alt="" draggable="false"></div>
+        </div>`
+            : ''
+        }
+        </div>
+        ${
+          spin
+            ? `<div class="spin-tools">
+          <button aria-label="Rotate left" data-turn="-1"><svg aria-hidden="true"><use href="#left"/></svg></button>
+          <div id="rotateTip"><span>360°</span> Drag to rotate</div>
+          <button aria-label="Rotate right" data-turn="1"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>`
+            : ''
+        }
         ${views.length > 1 ? `<div class="views">${views.map(([view, suffix], pos) => `<button class="viewChoice" aria-pressed="${pos === 0}" data-image="${photo(suffix)}">${view}</button>`).join('')}</div>` : ''}
       </div>
       <div class="piece-copy">

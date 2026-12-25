@@ -12,6 +12,7 @@
   <script defer src="../catalog.js"></script>
   <script defer src="../frame.js"></script>
   <script defer src="../app.js"></script>
+  <script defer src="../spin.js"></script>
 </head>
 <body data-page="product" data-product="ruby">
   <header></header>
@@ -19,7 +20,18 @@
     <div class="trail"><a href="../rack.html">Catalogue</a><span>›</span><a href="../rack.html?style=Kanchipuram">Kanchipuram</a><span>›</span>Temple Ruby</div>
     <article class="piece">
       <div class="piece-photo">
-        <img id="productImage" src="../assets/products/ruby-look.webp" fetchpriority="high" alt="Temple Ruby — Styled">
+        <div id="photoHeart"></div>
+        <div class="photo-stage">
+        <img draggable="false" id="productImage" src="../assets/products/ruby-look.webp" fetchpriority="high" alt="Temple Ruby — Styled">
+        <div id="rotation" data-sprite="../assets/spins/ruby.webp" role="slider" aria-label="Rotate Temple Ruby" aria-describedby="rotateTip" tabindex="0" aria-valuemin="0" aria-valuemax="315" aria-valuenow="0" aria-valuetext="Front">
+          <div class="spin-crop"><img alt="" draggable="false"></div>
+        </div>
+        </div>
+        <div class="spin-tools">
+          <button aria-label="Rotate left" data-turn="-1"><svg aria-hidden="true"><use href="#left"/></svg></button>
+          <div id="rotateTip"><span>360°</span> Drag to rotate</div>
+          <button aria-label="Rotate right" data-turn="1"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
         <div class="views"><button class="viewChoice" aria-pressed="true" data-image="../assets/products/ruby-look.webp">Styled</button><button class="viewChoice" aria-pressed="false" data-image="../assets/products/ruby.webp">Front</button><button class="viewChoice" aria-pressed="false" data-image="../assets/products/ruby-back.webp">Back</button></div>
       </div>
       <div class="piece-copy">
