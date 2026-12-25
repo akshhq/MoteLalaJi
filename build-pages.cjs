@@ -54,7 +54,7 @@ ${marker}
         <img draggable="false" id="productImage" src="${photo(views[0][1])}" fetchpriority="high" alt="${name} — ${views[0][0]}">
         ${
           spin
-            ? `<div id="rotation" data-sprite="../assets/spins/${p.id}.webp" role="slider" aria-label="Rotate ${name}" aria-describedby="rotateTip" tabindex="0" aria-valuemin="0" aria-valuemax="315" aria-valuenow="0" aria-valuetext="Front">
+            ? `<div id="rotation" data-sprite="../assets/spins/${p.id}.webp" role="slider" aria-label="Rotate ${name}" aria-describedby="rotateTip" tabindex="0" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="Front">
           <div class="spin-crop"><img alt="" draggable="false"></div>
         </div>`
             : ''

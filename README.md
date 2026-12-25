@@ -34,7 +34,9 @@ Edit [catalog.js](catalog.js) as the single source of product and contact detail
 
 ## Styled rotation
 
-The heart on the photo and the wishlist button control the same saved item. On supported sarees, drag the Styled photo horizontally or use the arrow buttons or keyboard to turn the outfit in 45° steps. The extra WebP loads on interaction. The sample angles are generated illustrations and can vary in detail.
+The heart on the photo and the wishlist button control the same saved item. Drag a saree's Styled photo horizontally to rotate it. The view settles at 15° intervals, giving 24 stops per turn. Use the arrow buttons or keyboard arrows for a single step. Reduced motion disables momentum and easing.
+
+Each viewer loads one WebP on interaction. With WebGL 2, spin.js measures the silhouette in eight views and projects the two nearest views onto curved cross sections to render intermediate angles. The shape is approximate. Fine patterns and poses may vary between the generated views. Browsers without WebGL 2 use the eight source views in 45° steps.
 
 For a new saree, optionally add assets/spins/lotus.webp before regenerating the pages. Use a transparent horizontal strip of eight equally sized frames (264 × 408 pixels each, 2112 × 408 total). Start facing forward, turn toward the right of the image, show the back in frame five and continue around to the left. Keep the scale and baseline fixed. The viewer uses the original styled photo at 0°. Without the strip, the gallery keeps its static photos.
 
