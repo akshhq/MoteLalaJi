@@ -26,7 +26,7 @@ async function fixture(t) {
 test('verifies the account, filters, paginates, sorts, deduplicates and skips existing covers', async (t) => {
   const { dir, read } = await fixture(t);
   const api = async (url, params) => {
-    if (url.endsWith('/me')) return me;
+    if (url.endsWith('/me')) return { data: [me] };
     assert.ok(url.endsWith('/123/media'));
     if (params.after === 'cursor') return { data: [post(2), post(3)] };
     return {

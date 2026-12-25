@@ -2,6 +2,7 @@ name: Instagram reels
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
+    - cron: '13 4 * * 3'
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,7 +20,7 @@ permissions:
 
 jobs:
   sync:
-    if: github.repository == 'akshhq/MoteLalaJi' && github.ref == 'refs/heads/main'
+    if: github.repository == 'akshhq/MoteLalaJi' && github.ref == 'refs/heads/main' && github.event.schedule != '13 4 * * 3'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -80,3 +81,33 @@ jobs:
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
             echo "Requested publication of the latest Instagram feed." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  # Optional weekly check, isolated from the media job.
+  renew:
+    if: github.repository == 'akshhq/MoteLalaJi' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '13 4 * * 3'))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 3
+    steps:
+      - name: Check optional renewal configuration
+        id: enabled
+        env:
+          WRITER: ${{ secrets.INSTAGRAM_SECRET_WRITER }}
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          if [[ -n "$WRITER" && -n "$IG_TOKEN" ]]; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: steps.enabled.outputs.yes == 'true'
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/instagram
+            catalog.js
+          sparse-checkout-cone-mode: false
+      - name: Refresh eligible Instagram token
+        if: steps.enabled.outputs.yes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.INSTAGRAM_SECRET_WRITER }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node .github/instagram/renew.cjs

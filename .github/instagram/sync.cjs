@@ -38,7 +38,8 @@ async function instagram(endpoint, fields) {
 async function account(api) {
   const config = await fs.readFile(path.join(root, 'catalog.js'), 'utf8');
   const expected = runInNewContext(config + '\n;shop.instagram');
-  const profile = await api(version + '/me', { fields: 'user_id,username' });
+  const response = await api(version + '/me', { fields: 'user_id,username' });
+  const profile = response.data?.[0] ?? response;
   if (!safeID.test(profile.user_id) || profile.username?.toLowerCase() !== expected.toLowerCase())
     throw new SyncError('This token does not identify @' + expected + '. No feed changes made.');
   return { id: profile.user_id, name: expected };
