@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>The Rack · Mote Lala Ji — Aggarwal Saree Emporium, Delhi</title>
+    <meta
+      name="description"
+      content="Explore bridal silks, Banarasi brocades, half sarees and more. Style a look, browse the rack and visit Aggarwal Saree Emporium in Jahangirpuri, Delhi."
+    />
+    <meta name="theme-color" content="#42141b" />
+    <link rel="icon" href="assets/mark.png" />
+    <link rel="stylesheet" href="style.css" />
+
+    <script defer src="catalog.js"></script>
+    <script defer src="frame.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body data-page="rack">
+    <header></header>
+    <main id="main">
+      <section id="rack" class="block center">
+        <small>The collection</small>
+        <h1 class="title">Every silk, <em>on the rail.</em></h1>
+        <div class="filters"></div>
+        <div class="rack-tools">
+          <label
+            ><svg><use href="#search" /></svg
+            ><input type="search" placeholder="Search the rack" aria-label="Search the rack"
+          /></label>
+          <select aria-label="Filter by style" id="styles"></select>
+        </div>
+        <div class="rail-window"><div class="rail"></div></div>
+        <div class="controls" id="railNav"></div>
+        <div class="gallery" id="results"></div>
+      </section>
+    </main>
+    <footer></footer>
+    <dialog aria-label="Catalogue"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

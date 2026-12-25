@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Mote Lala Ji — Aggarwal Saree Emporium, Delhi</title>
+    <meta
+      name="description"
+      content="Explore bridal silks, Banarasi brocades, half sarees and more. Style a look, browse the rack and visit Aggarwal Saree Emporium in Jahangirpuri, Delhi."
+    />
+    <meta name="theme-color" content="#42141b" />
+    <link rel="icon" href="assets/mark.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        if (!sessionStorage.entered && !location.hash && !navigator.connection?.saveData)
+          document.documentElement.className = 'arrival';
+        sessionStorage.entered = 1;
+      } catch {}
+    </script>
+    <script defer src="catalog.js"></script>
+    <script defer src="frame.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body data-page="index">
+    <header></header>
+    <main id="main">
+      <div class="curtain" aria-hidden="true"><i></i><i></i><img src="assets/wordmark.webp" alt="" /></div>
+      <div class="journey" id="home">
+        <div class="pinned">
+          <section class="hero" aria-label="Showroom">
+            <div class="scenes">
+              <picture class="room"
+                ><source media="(max-width:700px)" srcset="assets/shop-mobile.webp" />
+                <img
+                  src="assets/shop.webp"
+                  alt="A silk showroom with sarees displayed under carved wooden arches"
+                  fetchpriority="high"
+              /></picture>
+              <picture class="portrait"></picture>
+            </div>
+            <div class="hero-copy">
+              <div class="kicker">
+                <svg><use href="#flower" /></svg>Kanchipuram <b>✦</b> Pure Zari <b>✦</b> Handwoven Silk
+              </div>
+              <h1>Woven for<br />the Divine.</h1>
+              <p>
+                Discover the rich colours and intricate gold borders of India’s finest silk sarees at Mote Lala Ji.
+              </p>
+              <div class="hero-actions">
+                <a href="looks.html" class="pill"
+                  >Try the Look
+                  <i
+                    ><svg><use href="#up" /></svg></i
+                ></a>
+                <a href="rack.html" class="pill white"
+                  >Browse the Rack
+                  <i
+                    ><svg><use href="#up" /></svg></i
+                ></a>
+              </div>
+            </div>
+            <div class="chapter" aria-hidden="true"></div>
+            <div class="hero-steps">
+              <button class="round" data-do="scene" aria-label="Previous scene">
+                <svg><use href="#left" /></svg>
+              </button>
+              <span id="sceneNumber">01</span><span class="progress"></span>02
+              <button class="round" data-do="scene" aria-label="Next scene">
+                <svg><use href="#right" /></svg>
+              </button>
+            </div>
+          </section>
+          <div class="ticker" aria-hidden="true"><div></div></div>
+        </div>
+      </div>
+      <section id="archive" class="block">
+        <div class="heading">
+          <div>
+            <small>The Mote Lala Ji archive</small>
+            <h2>Six Moods. <em>Timeless Drapes</em></h2>
+          </div>
+          <p>From the first haldi to the wedding vows, find a silk for every celebration.</p>
+        </div>
+        <div class="arches"></div>
+      </section>
+      <section class="block featured">
+        <div class="heading">
+          <h2>Explore the <em>collection</em></h2>
+          <a href="rack.html" class="link">View all pieces</a>
+        </div>
+        <div class="gallery" data-list="highlights"></div>
+      </section>
+    </main>
+    <footer></footer>
+    <dialog aria-label="Catalogue"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
