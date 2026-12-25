@@ -1,0 +1,82 @@
+name: Instagram reels
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/instagram/**'
+      - '.github/workflows/instagram.yml'
+
+concurrency:
+  group: instagram-reels
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    if: github.repository == 'akshhq/MoteLalaJi' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Check Instagram connection
+        id: auth
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          if [[ -n "$IG_TOKEN" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "### Awaiting INSTAGRAM_ACCESS_TOKEN. Existing reels retained." >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice::Awaiting Instagram authorization. No reel changes."
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: steps.auth.outputs.ready == 'true' || github.event_name != 'schedule'
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/instagram
+            assets/instagram
+            assets/media/film.webp
+            catalog.js
+            reels.json
+          sparse-checkout-cone-mode: false
+      - name: Check thumbnail tools
+        if: steps.auth.outputs.ready == 'true' || github.event_name != 'schedule'
+        run: |
+          if ! command -v magick && ! command -v convert; then
+            sudo apt-get update -qq
+            sudo apt-get install -y imagemagick
+          fi
+      - name: Test with sample media
+        if: github.event_name != 'schedule'
+        run: node --test .github/instagram/sync.test.cjs
+      - name: Read authorized reels
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node .github/instagram/sync.cjs
+      - name: Update feed and request Pages build
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- reels.json assets/instagram
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync @motelalajii reels'
+            git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          elif [[ "$(git log -1 --format=%s)" != 'Sync @motelalajii reels' ]]; then
+            echo "Feed unchanged." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Bot pushes alone do not build a branch-based Pages site. Retry a missed build on the next check.
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status != "errored") | .commit')" != "$(git rev-parse HEAD)" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+            echo "Requested publication of the latest Instagram feed." >> "$GITHUB_STEP_SUMMARY"
+          fi
