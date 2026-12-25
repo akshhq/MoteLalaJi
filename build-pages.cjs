@@ -21,7 +21,7 @@ function pageFor(p) {
   const views = [];
   if (p.color) views.push(['Styled', '-look']);
   views.push(['Front', '']);
-  if (p.kind !== 'Jewellery') views.push(['Back', '-back']);
+  views.push(['Back', '-back']);
   const photo = (suffix) => '../assets/products/' + p.id + suffix + '.webp';
   const group = products.filter((q) => q.kind === p.kind),
     i = group.indexOf(p);
@@ -46,7 +46,7 @@ ${marker}
 <body data-page="product" data-product="${p.id}">
   <header></header>
   <main id="main">
-    <div class="trail"><a href="../rack.html">Catalogue</a><span>›</span><a href="../rack.html?style=${encodeURIComponent(p.style)}">${style}</a><span>›</span>${name}</div>
+    <div class="trail"><a href="../${p.department.toLowerCase()}.html">${p.department}</a><span>›</span><a href="../rack.html?style=${encodeURIComponent(p.style)}">${style}</a><span>›</span>${name}</div>
     <article class="piece">
       <div class="piece-photo">
         <div id="photoHeart"></div>
@@ -76,6 +76,7 @@ ${marker}
         <h1 class="title">${name}</h1>
         <p>${desc}</p>
         <div class="piece-details">
+          <div>Department <strong>${p.department}</strong></div>
           <div>Reference <strong>${p.id.toUpperCase()}</strong></div>
           ${['Blouses', 'Half sarees'].includes(p.kind) ? `<div>Bust sizes (inches) <strong>${shop.blouseSizes.join(' · ')}</strong></div>` : ''}
           ${p.tags.length ? `<div>Collection <strong>${p.tags.map(escape).join(' · ')}</strong></div>` : ''}

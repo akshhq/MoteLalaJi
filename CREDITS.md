@@ -2,7 +2,9 @@
 
 The layout and interactions are based on the [Noolam showcase screenshots](https://github.com/alagappan567/noolam-saree-showcase) and its [design prompts](https://github.com/alagappan567/noolam-saree-showcase/blob/main/PROMPTS.md). The supplied Instagram recording was used for motion reference only.
 
-The logo comes from the supplied logo.png. The shop interior, sample products, on-model views and campaign portraits are generated illustrations. They do not document the Delhi shop or actual inventory. See IMAGE-PROMPTS.md for the built-in generation prompts.
+The logo comes from the supplied logo.png. The shop interior, sample products, on-model views, rotation angles and campaign portraits are generated illustrations. They do not document the Delhi shop or actual inventory. See IMAGE-PROMPTS.md for the built-in generation prompts.
+
+The sample reels include four short lookbooks assembled from generated portraits. They are placeholders for the store’s Instagram updates. The film combines campaign images with licensed clips.
 
 The following [Pexels](https://www.pexels.com/license/) clips were trimmed, resized and encoded locally. Models and artists in stock footage have no implied affiliation with the shop. Footage illustrates the theme of the collection.
 

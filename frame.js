@@ -3,19 +3,20 @@ const page = document.body.dataset.page;
 const root = page === 'product' ? '../' : '';
 const pages = {
   index: 'Home',
-  archive: 'Six Moods',
+  archive: 'The Archive',
+  men: 'Men',
+  women: 'Women',
   looks: 'Try the Look',
   silks: 'Pick a Silk',
   rack: 'The Rack',
   muse: 'The Muse',
-  bridal: 'Bridal',
-  weave: 'The Weave',
+  bridal: 'Weddings',
   film: 'Muse Film',
-  reels: 'Muse Reels',
+  reels: 'Reels',
   wishlist: 'Wishlist',
   store: 'Visit the Store',
 };
-const activePage = { product: 'rack', film: 'muse', reels: 'muse' }[page] || page;
+const activePage = { product: 'rack', film: 'muse' }[page] || page;
 const links = (keys) =>
   keys
     .map(
@@ -63,7 +64,7 @@ document.body.insertAdjacentHTML(
 );
 document.querySelector('header').innerHTML = `
   <a href="${root}index.html" aria-label="Mote Lala Ji home" class="brand"><img src="${root}assets/wordmark.webp" alt="Mote Lala Ji, Aggarwal Saree Emporium"></a>
-  <nav aria-label="Main navigation">${links(['index', 'looks', 'silks', 'rack', 'muse', 'bridal', 'weave'])}</nav>
+  <nav aria-label="Main navigation">${links(['index', 'men', 'women', 'rack', 'bridal', 'looks', 'reels'])}</nav>
   <div class="actions">
     <a class="round" href="${root}wishlist.html" aria-label="Wishlist">${svg('heart')}<b id="savedCount"></b></a>
     <a class="round" href="${instagram}" target="_blank" rel="noopener" aria-label="Instagram @${shop.instagram}">${svg('instagram')}</a>
@@ -71,30 +72,27 @@ document.querySelector('header').innerHTML = `
     <button class="round menu" data-do="menu" aria-label="Open menu">${svg('menu')}</button>
   </div>`;
 document.querySelector('footer').innerHTML = `
-  <div><h2>Woven with heritage.<br>Draped for today.</h2><img src="${root}assets/logo.webp" alt="Mote Lala Ji" loading="lazy"></div>
+  <div><h2>From everyday wear<br>to wedding days.</h2><img src="${root}assets/logo.webp" alt="Mote Lala Ji" loading="lazy"></div>
   <div class="footLinks">
-    <div><h3>Collection</h3>${links(['archive', 'looks', 'silks', 'rack', 'bridal'])}</div>
-    <div><h3>Explore</h3>${links(['muse', 'film', 'reels', 'weave', 'wishlist'])}</div>
+    <div><h3>Collection</h3>${links(['men', 'women', 'rack', 'bridal', 'silks', 'archive'])}</div>
+    <div><h3>Explore</h3>${links(['looks', 'muse', 'film', 'reels', 'wishlist'])}</div>
     <div id="address"><h3><a href="${root}store.html">Visit the store</a></h3>${external(maps, shop.address)}${telephone}${socialLink}</div>
   </div>
   <div><span>© Mote Lala Ji · Sample catalogue</span><a href="#top">Back to top ↑</a></div>`;
 
 const rackSection = document.getElementById('rack');
 if (rackSection) {
-  const titleTag = page === 'index' ? 'h2' : 'h1';
-  rackSection.innerHTML = `
-        <small>The collection</small>
-        <${titleTag} class="title">Every silk, <em>on the rail.</em></${titleTag}>
-        <div class="filters"></div>
-        <div class="rack-tools">
-          <label
-            ><svg><use href="#search" /></svg
-            ><input type="search" placeholder="Search the rack" aria-label="Search the rack"
-          /></label>
-          <select aria-label="Filter by style" id="styles"></select>
-        </div>
-        <div class="rail-window"><div class="rail"></div></div>
-        <div class="controls" id="railNav" aria-live="polite"></div>
-        <div class="gallery" id="results"></div>
-      `;
+  const homeRail = page === 'index';
+  const titleTag = homeRail ? 'h2' : 'h1';
+  const tools =
+    '<div class="filters"></div><div class="rack-tools"><label>' +
+    svg('search') +
+    '<input type="search" placeholder="Search the rack" aria-label="Search the rack"/></label><select aria-label="Filter by style" id="styles"></select></div>';
+  rackSection.innerHTML = `<small>The collection</small>
+ <${titleTag} class="title">On the <em>rack</em></${titleTag}>
+ ${homeRail ? '' : tools}
+ <div class="rail-window"><div class="rail"></div></div>
+ <div class="controls" id="railNav"></div>
+ ${homeRail ? '' : '<div class="gallery" id="results"></div>'}`;
 }
+if (document.getElementById('follow')) document.getElementById('follow').innerHTML = socialLink;

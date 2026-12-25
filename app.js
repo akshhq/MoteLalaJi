@@ -6,9 +6,16 @@ const mobile = matchMedia('(max-width: 700px)');
 const byId = Object.fromEntries(products.map((p) => [p.id, p]));
 const outfits = products.filter((p) => p.color);
 const silks = outfits.filter((p) => p.kind === 'Silk sarees');
+const department = departments.find((d) => page === d.toLowerCase());
+const sectionProducts = department ? products.filter((p) => p.department === department) : silks;
 const stories = products.filter((p) => p.story);
 const repeatForArc = (items) => (items.length < 9 ? items.concat(items) : items);
-const bridal = products.filter((p) => p.tags.includes('Bridal'));
+const wedding = products.filter((p) => p.tags.includes('Wedding'));
+const bridal = wedding.filter((p) => p.story);
+const weddingStart = Math.max(
+  0,
+  bridal.findIndex((p) => p.tags.includes('Bridal')),
+);
 const dialog = $('dialog');
 const round = (action, label, icon, cls = '') =>
   `<button class="round ${cls}" data-do="${action}" aria-label="${label}">${svg(icon)}</button>`;
@@ -86,14 +93,14 @@ function toggleSaved(p) {
 }
 if (page === 'index') {
   const ticker = [
-    'Kanchipuram',
-    'Pure zari',
-    'Handwoven silk',
-    'Temple borders',
-    'Bridal silks',
-    'Banarasi',
-    'Paithani',
-    'Mysore silk',
+    'Sherwanis',
+    'Lehengas',
+    'Linen trousers',
+    'Sarees',
+    'Tailored suits',
+    'Anarkalis',
+    'Kurta sets',
+    'Blazers',
   ];
   $('.ticker div').innerHTML = ticker
     .concat(ticker)
@@ -123,12 +130,13 @@ if ($('.arches'))
     shop.moods
       .map(
         ([label, id, filter]) =>
-          `<a href="${rackPath(filter)}"><div>${img(storySrc(byId[id]))}</div><b>${label}</b></a>`,
+          `<a href="${rackPath(filter)}"><div>${img('assets/stories/' + id + '-arch.webp')}</div><b>${label}</b></a>`,
       )
       .join(''),
   );
 if ($('#styleLinks'))
   $('#styleLinks').innerHTML = shop.families
+    .filter((f) => !department || (f.department || 'Women') === department)
     .map((f) => `<a class="chip" href="${rackPath(f.style)}">${f.style} ${svg('up')}</a>`)
     .join('');
 const journey = $('.journey'),
@@ -141,7 +149,7 @@ let lastChapter = -1,
 function loadPortrait() {
   if (portrait.firstChild) return;
   portrait.innerHTML =
-    '<source media="(max-width:700px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="Red and emerald Kanchipuram silks">';
+    '<source media="(max-width:700px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="A tailored navy suit and teal Anarkali dress">';
   portrait.querySelector('img').onload = scrollEffects;
 }
 function changeScene() {
@@ -173,9 +181,9 @@ function showroom(t) {
     $('#sceneNumber').textContent = phase >= 3 ? '02' : '01';
     chapter.innerHTML = [
       '',
-      'Woven by hand,<br>thread by thread.',
-      'Gold that catches<br>the light.',
-      'An heirloom from<br>the first fold.',
+      'A suit for<br>the reception.',
+      'A lehenga for<br>the sangeet.',
+      'And something for<br>the days after.',
       '',
     ][phase];
     chapter.classList.toggle('reverse', phase === 1);
@@ -210,22 +218,21 @@ addEventListener(
 scrollEffects();
 
 function lookItems(p) {
-  const styling = shop.styling;
-  const belt = styling.beltByBlouse[p.blouse] || styling.belt;
-  return [
-    p,
-    byId[p.blouse],
-    byId[styling.necklace],
-    byId[styling.earrings],
-    byId[belt],
-    byId[styling.bangles],
-  ].filter(Boolean);
+  return [p, byId[p.blouse]].filter(Boolean);
 }
 function lineItem(p) {
   return `<div class="row"><a class="product" href="${pathFor(p)}">${img(source(p))}<div><span>${p.style}</span><strong>${p.name}</strong></div></a>${save(p)}</div>`;
 }
 function lookPanel(p) {
-  return lookItems(p).map(lineItem).join('') + productLink(p, 'View ' + p.name);
+  return (
+    lineItem(p) +
+    (p.pair
+      ? '<small>Pairs well with</small>' + lineItem(byId[p.pair])
+      : p.blouse
+        ? lineItem(byId[p.blouse])
+        : '') +
+    productLink(p, 'View ' + p.name)
+  );
 }
 function gallery(list) {
   return list
@@ -249,7 +256,7 @@ if ($('#storeInfo'))
     `<p>${shop.address}</p>${shop.hours ? '<p>' + shop.hours + '</p>' : ''}<div class="contact">${telephone}${socialLink}</div>${external(maps, 'Get directions ↗', 'pill')}`;
 if (page === 'wishlist') wishlist();
 if ($('[data-list]')) {
-  const list = page === 'silks' ? outfits : bridal;
+  const list = page === 'bridal' ? wedding : sectionProducts;
   deferImages($('[data-list]'), gallery(list));
 }
 const strips = {};
@@ -433,21 +440,23 @@ strip(
     `<button data-do="focus:look:${i}" aria-label="Try ${p.name}">${img(source(p, '-look'), p.name)}</button>`,
   Math.max(
     0,
-    outfits.findIndex((p) => p.id === (new URLSearchParams(location.search).get('look') || 'ivory')),
+    outfits.findIndex(
+      (p) => p.id === (new URLSearchParams(location.search).get('look') || bridal[weddingStart]?.id),
+    ),
   ),
 );
 strip(
   'silk',
-  outfits,
+  sectionProducts.filter((p) => p.color),
   (p) =>
-    `<div class="card" style="--c:${p.color}"><a class="face" href="${pathFor(p)}" draggable="false"><b>${p.name}</b>${img(source(p, '-look'))}<strong>${p.style}</strong></a>${save(p)}</div>`,
-  3,
+    `<div class="card" style="--c:${p.color}"><a class="face" aria-label="${p.name}" href="${pathFor(p)}" draggable="false"><b>${p.name}</b>${img(source(p, '-look'))}<strong>${p.style}</strong></a>${save(p)}</div>`,
+  0,
 );
 strip(
   'bride',
   repeatForArc(bridal),
-  (p, i) =>
-    `<button data-do="focus:bride:${i}" aria-label="${p.name}">${img(p.story ? storySrc(p) : source(p, '-look'))}</button>`,
+  (p, i) => `<button data-do="focus:bride:${i}" aria-label="${p.name}">${img(storySrc(p))}</button>`,
+  weddingStart,
 );
 strip(
   'edit',
@@ -456,13 +465,7 @@ strip(
     `<article><button class="editView" data-do="focus:edit:${i}">${img(storySrc(p))}<span><small>${p.style}</small>${p.name}</span></button>${save(p)}<div class="editRow"><a href="${pathFor(p)}" draggable="false">View piece ↗</a></div></article>`,
   2,
 );
-strip(
-  'muse',
-  repeatForArc(shop.reels),
-  (p, i) =>
-    `<button data-do="focus:muse:${i}">${img('assets/media/reel-' + p.id + '.webp')}<i>${svg('play')}</i><span><small>${p.fabric}</small>${p.title}<sub>${p.setting}</sub></span><b class="duration">Reel 0${p.id} · 0:0${p.seconds}</b></button>`,
-  1,
-);
+
 $('.fan')?.addEventListener('pointermove', (e) => {
   const card = e.target.closest('.card');
   if (!card || motion.matches) return;
@@ -496,7 +499,68 @@ function autoLabel() {
   b.innerHTML = svg(auto ? 'pause' : 'play');
   $('[data-strip=muse]').classList.toggle('running', auto);
 }
-if (page === 'reels') {
+// The external publisher writes only reels.json. Render titles as text and
+// validate links so a caption from Instagram cannot inject HTML.
+function feedURL(value, permalink = false) {
+  if (typeof value !== 'string' || !value) return '';
+  try {
+    const url = new URL(value, location.href);
+    if (permalink)
+      return url.protocol === 'https:' && ['instagram.com', 'www.instagram.com'].includes(url.hostname)
+        ? url.href
+        : '';
+    if (url.protocol === 'https:' || (url.origin === location.origin && url.protocol === 'http:')) return url.href;
+  } catch {}
+  return '';
+}
+function reelCard(p, i) {
+  const linkOnly = !p.video;
+  const button = document.createElement(linkOnly ? 'a' : 'button');
+  if (linkOnly) {
+    button.href = p.permalink;
+    button.target = '_blank';
+    button.rel = 'noopener';
+    button.className = 'reel-link';
+  } else button.dataset.do = 'focus:muse:' + i;
+  button.innerHTML =
+    '<img loading="lazy" draggable="false" alt=""><i>' +
+    svg(linkOnly ? 'up' : 'play') +
+    '</i><span><small></small></span>';
+  button.querySelector('img').src = p.cover;
+  button.querySelector('small').textContent = p.collection;
+  button.querySelector('span').append(p.title);
+  return button.outerHTML;
+}
+async function loadReels() {
+  let list;
+  try {
+    const response = await fetch('reels.json', { cache: 'no-cache' });
+    if (!response.ok) throw Error('Feed unavailable');
+    const data = await response.json();
+    list = data
+      .slice(0, 24)
+      .filter(Boolean)
+      .map((r) => ({
+        title: String(r.title || 'Instagram reel').slice(0, 68),
+        collection: String(r.collection || '@' + shop.instagram).slice(0, 32),
+        cover: feedURL(r.cover),
+        video: feedURL(r.video),
+        permalink: feedURL(r.permalink, true),
+      }))
+      .filter((r) => r.cover && (r.video || r.permalink));
+    if (!list.length) throw Error('Empty feed');
+  } catch {
+    $('#muse .reels').hidden = true;
+    $('#museNav').hidden = true;
+    return;
+  }
+  strip('muse', list.length === 1 ? list : repeatForArc(list), reelCard);
+  if (list.length === 1) {
+    $('#museNav').innerHTML = '';
+    return;
+  }
+  if (!list.every((r) => r.video)) auto = false;
+
   autoLabel();
   setInterval(() => {
     const el = $('[data-strip=muse]');
@@ -512,37 +576,51 @@ if (page === 'reels') {
   }, 4700);
 }
 
-let filter = 'All pieces',
-  rack = [];
-const matches = (p, f) => f === 'All pieces' || [p.kind, p.style, ...p.tags].includes(f);
-const filters = [
-  'All pieces',
-  'Silk sarees',
-  'Half sarees',
-  ...shop.families.filter((f) => f.kind === 'Blouses').map((f) => f.style),
-  'Checked sarees',
-  'Zari & brocade',
-  'Jewellery',
-];
-if (rackSection) {
+if ($('[data-strip=muse]')) loadReels();
+
+let filter = 'All pieces';
+const matches = (p, f) => f === 'All pieces' || [p.department, p.kind, p.style, ...p.tags].includes(f);
+const filters = ['All pieces', ...departments, 'Wedding', 'Formal', 'Festive', 'Everyday'];
+if (page === 'rack') {
   $('#styles').innerHTML =
     '<option value="">All styles</option>' +
-    [...new Set(products.flatMap((p) => [p.style, ...p.tags]))]
+    [...new Set(products.flatMap((p) => [p.style, p.kind, ...p.tags]))]
       .sort()
       .map((t) => `<option>${t}</option>`)
       .join('');
 }
 function renderRail() {
   const term = $('.rack-tools input').value.trim().toLowerCase();
-  rack = products.filter(
-    (p) => matches(p, filter) && [p.name, p.kind, p.style, ...p.tags].join(' ').toLowerCase().includes(term),
-  );
+  const words = term
+    .replace(/['’]s\b/g, '')
+    .replace(/\bpajama/g, 'pyjama')
+    .split(/[\s-]+/)
+    .filter(Boolean);
+  const rack = products.filter((p) => {
+    if (!matches(p, filter)) return false;
+    if (!words.length) return true;
+    const tokens = [p.name, p.department, p.kind, p.style, p.description, ...p.tags]
+      .join(' ')
+      .toLowerCase()
+      .split(/[\s-]+/);
+    return words.every((word) => tokens.some((token) => token.startsWith(word)));
+  });
   $('.filters').innerHTML = filters
     .map(
       (f) =>
         `<button data-do="filter:${f}" class="${f === filter ? 'active' : ''}">${f}<span>${products.filter((p) => matches(p, f)).length}</span></button>`,
     )
     .join('');
+  showHangers(rack);
+  $('#results').innerHTML = gallery(rack);
+  const url = new URL(location.href);
+  if (filter === 'All pieces') url.searchParams.delete('style');
+  else url.searchParams.set('style', filter);
+  if (term) url.searchParams.set('q', term);
+  else url.searchParams.delete('q');
+  if (location.protocol !== 'file:') history.replaceState(null, '', url);
+}
+function showHangers(rack) {
   $('.rail').innerHTML =
     rack
       .map(
@@ -554,15 +632,10 @@ function renderRail() {
   $('.rail-window').scrollLeft = 0;
   $('#railNav').innerHTML = arrows(
     'rail',
-    `<span>${rack.length} ${rack.length === 1 ? 'piece' : 'pieces'}</span>`,
+    page === 'index'
+      ? '<a class="link browse-all" href="rack.html">Full catalogue ↗</a>'
+      : `<span>${rack.length} ${rack.length === 1 ? 'piece' : 'pieces'}</span>`,
   );
-  $('#results').innerHTML = gallery(rack);
-  const url = new URL(location.href);
-  if (filter === 'All pieces') url.searchParams.delete('style');
-  else url.searchParams.set('style', filter);
-  if (term) url.searchParams.set('q', term);
-  else url.searchParams.delete('q');
-  if (location.protocol !== 'file:') history.replaceState(null, '', url);
   railButtons();
 }
 function railButtons() {
@@ -572,7 +645,7 @@ function railButtons() {
 }
 function setFilter(f, query = '') {
   filter = f;
-  $('#styles').value = filters.includes(f) ? '' : f;
+  $('#styles').value = [...$('#styles').options].some((opt) => opt.value === f) ? f : '';
   $('.rack-tools input').value = query;
   renderRail();
   const selected = $('.filters .active');
@@ -580,12 +653,14 @@ function setFilter(f, query = '') {
 }
 if (rackSection) {
   $('.rail-window').onscroll = railButtons;
-  $('.rack-tools input').oninput = renderRail;
-  $('#styles').onchange = (e) => setFilter(e.target.value || 'All pieces');
-  const params = new URLSearchParams(location.search);
-  const initial = params.get('style');
-  const startRack = () =>
+  const startRack = () => {
+    if (page === 'index') return showHangers(products);
+    $('.rack-tools input').oninput = renderRail;
+    $('#styles').onchange = (e) => setFilter(e.target.value || 'All pieces');
+    const params = new URLSearchParams(location.search);
+    const initial = params.get('style');
     setFilter(products.some((p) => matches(p, initial)) ? initial : 'All pieces', params.get('q') || '');
+  };
   if (page === 'index' && location.hash !== '#rack' && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -623,16 +698,18 @@ dialog.addEventListener('close', () => {
   if (!dialog.open) stopMedia();
 });
 function styleLook(p) {
-  const coords = [
-    [57, 67],
-    [32, 22],
-    [49, 17],
-    [52, 10],
-    [50, 39],
-    [40, 32],
-  ];
+  const lower = p.kind === 'Trousers';
+  const coords =
+    p.department === 'Men'
+      ? [
+          [51, lower ? 67 : 30],
+          [53, lower ? 30 : 67],
+        ]
+      : [
+          [57, 67],
+          [32, 22],
+        ];
   const items = lookItems(p);
-  if (!p.blouse) coords.splice(1, 1);
   openPanel(
     'styling',
     p.name,
@@ -640,107 +717,6 @@ function styleLook(p) {
     ${items.map((item, i) => `<button data-do="detail:${item.id}" class="spot" style="left:${coords[i][0]}%;top:${coords[i][1]}%" aria-label="${item.name}"><span>${item.name}</span></button>`).join('')}</div></div>
     <aside><h3>In this look</h3>${lookPanel(p)}</aside>`,
   );
-}
-let chosen = [];
-if (page === 'weave') {
-  // A fabric strip is sampled along each moving curve. Depth determines draw order at crossings.
-  const canvas = document.createElement('canvas'),
-    ctx = canvas.getContext('2d');
-  $('.ribbons').append(canvas);
-  const fabrics = new Map();
-  let frame = 0,
-    visibleWeave = false,
-    lastDraw = 0;
-  function drawWeave(t) {
-    frame = 0;
-    if (!visibleWeave || document.hidden) return;
-    if (!motion.matches) frame = requestAnimationFrame(drawWeave);
-    if (t - lastDraw < 32 && !motion.matches) return;
-    lastDraw = t;
-    const w = canvas.width,
-      h = canvas.height,
-      time = motion.matches ? 0 : t / 1800;
-    ctx.clearRect(0, 0, w, h);
-    const step = Math.ceil(w / 440);
-    for (let x = 0; x < w; x += step) {
-      const angle = (x / w) * 5.6 + time;
-      const layers = [0, 1, 2]
-        .map((i) => ({ i, a: angle + i * 2.094, z: Math.cos(angle + i * 2.094) }))
-        .sort((a, b) => a.z - b.z);
-      for (const { i, a, z } of layers) {
-        const y = h * (0.5 + 0.27 * Math.sin(a)),
-          p = chosen[i],
-          texture = fabrics.get(p?.id);
-        const reveal = motion.matches ? 1 : Math.min(1, (t - (texture?.start || 0)) / 950);
-        if (!texture?.naturalWidth || x / w > reveal) {
-          ctx.fillStyle = '#c6a064';
-          ctx.fillRect(x, y, step + 1, 2);
-          continue;
-        }
-        const height = h * (0.23 + 0.08 * z + 0.078 * Math.sin(a * 1.95 + time));
-        const phase = ((x / h) * 1.55) % 2;
-        const u = 1 - Math.abs(phase - 1);
-        const tw = texture.naturalWidth,
-          th = texture.naturalHeight;
-        ctx.drawImage(
-          texture,
-          tw * (0.27 + 0.45 * u),
-          th * 0.42,
-          Math.max(2, (tw * 0.45 * step) / h),
-          th * 0.53,
-          x,
-          y - height / 2,
-          step + 0.5,
-          height,
-        );
-        ctx.fillStyle = `rgba(30,7,1,${0.15 * (1 - z)})`;
-        ctx.fillRect(x, y - height / 2, step + 0.5, height);
-        ctx.fillStyle = '#f8d28a';
-        ctx.fillRect(x, y - height / 2, step + 0.5, 1);
-      }
-    }
-  }
-  function weaveFrame() {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(drawWeave);
-  }
-  new ResizeObserver(() => {
-    canvas.width = Math.min(1920, canvas.clientWidth * 1.5);
-    canvas.height = canvas.clientHeight * 1.5;
-    weaveFrame();
-  }).observe(canvas);
-  new IntersectionObserver((entries) => {
-    visibleWeave = entries[0].isIntersecting;
-    weaveFrame();
-  }).observe(canvas);
-  document.addEventListener('visibilitychange', weaveFrame);
-  function compare() {
-    const full = chosen.length === 3;
-    $('#compare').innerHTML =
-      `<div class="swatches">${silks.map((p) => `<button title="${p.name}" aria-label="${p.name}" aria-pressed="${chosen.includes(p)}" data-do="weave:${p.id}" ${full && !chosen.includes(p) ? 'disabled' : ''}>${img(source(p))}</button>`).join('')}</div>
-    <div class="selections">${chosen.map((p) => `<a class="chip" href="${pathFor(p)}">${p.name} ↗</a>`).join('') || 'Select a swatch to see its weave'}</div>
-    ${chosen.length ? '<button class="link" data-do="clear">Clear selection</button>' : ''}`;
-    weaveFrame();
-  }
-  compare();
-  $('#compare').addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (!btn) return;
-    const p = byId[btn.dataset.do.split(':')[1]];
-    if (btn.dataset.do === 'clear') chosen = [];
-    else {
-      if (chosen.includes(p)) chosen = chosen.filter((q) => q !== p);
-      else if (chosen.length < 3) {
-        chosen.push(p);
-        const texture = new Image();
-        texture.start = performance.now();
-        texture.onload = weaveFrame;
-        texture.src = source(p);
-        fabrics.set(p.id, texture);
-      }
-    }
-    compare();
-  });
 }
 const sound = new Audio();
 sound.loop = true;
@@ -767,13 +743,22 @@ function audioState() {
   if (btn) btn.textContent = soundOn ? 'Sound on' : 'Sound off';
 }
 function playStory(p) {
-  const path = 'assets/media/' + (p ? 'reel-' + p.id : 'film');
+  if (p && !p.video) return;
+  const caption = document.createElement('span');
+  caption.textContent = p?.title || '';
+  const label = document.createElement('span');
+  label.textContent = p?.collection || '';
+  const cta = p?.permalink
+    ? external(p.permalink, 'View on Instagram ↗', 'pill')
+    : '<a class="pill" href="rack.html">Explore the rack</a>';
   openPanel(
     'story' + (p ? '' : ' wide'),
     p ? p.title : 'The Muse Film',
-    `<div class="visual"><video muted playsinline poster="${path}.webp" src="${path}.mp4"></video></div>${round('pause', 'Pause', 'pause', 'pause')}<button data-do="sound"></button><div class="caption">${p ? `<small>${p.fabric}</small>${p.title}<div class="controls">${arrows('media', '<a class="pill" href="rack.html">Explore the rack</a>')}</div>` : '<a class="pill" href="rack.html">Explore the collection</a>'}</div><div class="timebar"></div>`,
+    `<div class="visual"><video muted playsinline></video></div>${round('pause', 'Pause', 'pause', 'pause')}<button data-do="sound"></button><div class="caption">${p ? `<small>${label.innerHTML}</small>${caption.innerHTML}<div class="controls">${arrows('media', cta)}</div>` : '<a class="pill" href="rack.html">Explore the collection</a>'}</div><div class="timebar"></div>`,
   );
   video = $('.visual video');
+  video.poster = p ? p.cover : 'assets/media/film.webp';
+  video.src = p ? p.video : 'assets/media/film.mp4';
   playing = true;
   soundOn = !!p;
   sound.currentTime = 0;
@@ -805,8 +790,15 @@ function next(name, by) {
   if (name === 'rail')
     $('.rail-window').scrollBy({ left: by * innerWidth * 0.62, behavior: motion.matches ? 'instant' : 'smooth' });
   else if (name === 'media') {
-    move('muse', by);
-    playStory(strips.muse.list[strips.muse.index]);
+    const s = strips.muse;
+    let offset = by;
+    while (Math.abs(offset) < s.list.length && !s.list[wrap(s.index + offset, s.list.length)].video) offset += by;
+    if (Math.abs(offset) >= s.list.length) {
+      dialog.close();
+      return;
+    }
+    move('muse', offset);
+    playStory(s.list[s.index]);
   } else move(name, by);
 }
 if (page === 'product') {

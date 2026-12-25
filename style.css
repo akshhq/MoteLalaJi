@@ -987,6 +987,7 @@ input {
   width: var(--cw);
   aspect-ratio: 0.64;
 }
+.reels .reel-link,
 .reels button,
 .bridal button {
   border-radius: 18px;
@@ -1050,42 +1051,6 @@ input {
 }
 #brideInfo strong {
   color: var(--wine);
-}
-.ribbons {
-  margin: 28px calc(-1 * var(--pad));
-  height: clamp(125px, 15vw, 330px);
-}
-.swatches,
-.selections {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 18px auto;
-  max-width: 800px;
-}
-.swatches button {
-  width: 52px;
-  height: 52px;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 0 3px 12px #2c160e30;
-  transition: transform 0.35s;
-}
-.swatches img {
-  width: 100%;
-  transform: scale(1.7) translateY(-14%);
-  height: 150%;
-  object-fit: cover;
-}
-.swatches button[aria-pressed='true'] {
-  outline: 2px solid var(--wine);
-  transform: translateY(-5px);
-}
-.selections {
-  min-height: 42px;
-  align-items: center;
 }
 footer {
   margin: 3vw;
@@ -1543,13 +1508,6 @@ dialog h2 {
   .bridal {
     --cw: 52vw;
   }
-  .swatches {
-    gap: 7px;
-  }
-  .swatches button {
-    width: 40px;
-    height: 40px;
-  }
   footer {
     padding: 30px 22px;
   }
@@ -1611,11 +1569,6 @@ dialog h2 {
   }
 }
 
-.ribbons canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .styling {
   width: min(1010px, 96vw);
   padding: 36px;
@@ -1673,16 +1626,7 @@ dialog h2 {
 .spot:focus-visible span {
   display: block;
 }
-.duration {
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  background: #21110d86;
-  color: white;
-  font-size: 11px;
-  padding: 4px 9px;
-  border-radius: 20px;
-}
+
 .reels.running .current button:after {
   content: '';
   position: absolute;
@@ -1844,12 +1788,7 @@ dialog h2 {
 .edit-actions .white {
   border-color: var(--line);
 }
-.reels sub {
-  font-size: 12px;
-  display: block;
-  margin-top: 7px;
-  font-weight: 500;
-}
+
 .story video {
   width: 100%;
   height: 100%;
@@ -1918,14 +1857,14 @@ dialog h2 {
   transform-origin: 50% 50%;
 }
 .scenes .room img {
-  object-position: 88% 50% !important;
+  object-position: 84% top !important;
 }
 .scenes .portrait {
   background: #1b0b05;
   opacity: 0;
 }
 .scenes .portrait img {
-  object-position: 74% 9%;
+  object-position: 74% top;
 }
 .scenes:after {
   background:
@@ -2049,8 +1988,7 @@ textarea {
   flex-wrap: wrap;
   margin-top: 28px;
 }
-#styleLinks .chip,
-.selections a {
+#styleLinks .chip {
   padding: 13px 18px;
   font-size: 15px;
 }
@@ -2384,7 +2322,7 @@ textarea {
 
 /* The full collection rail is shared between the landing page and the catalogue. */
 [data-page='index'] #rack {
-  scroll-margin-top: 0;
+  scroll-margin-top: 65px;
   padding-top: clamp(36px, 4vw, 70px);
 }
 [data-page='index'] #rack .rail-window {
@@ -2521,4 +2459,101 @@ textarea {
   .spin-tools {
     margin: 5px auto -8px;
   }
+}
+
+.reel-link {
+  display: block;
+}
+.wedding-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+}
+.wedding-links .link,
+.browse-all {
+  font-size: 14px;
+}
+
+#follow {
+  margin: 24px 0 35px;
+}
+.feed [hidden] {
+  display: none;
+}
+.feed .reels img,
+.bridal img,
+.edit img {
+  object-position: center 8%;
+}
+[data-page='index'] #rack .rail-window {
+  padding-top: clamp(62px, 6vw, 102px);
+}
+[data-page='men'] #styleLinks,
+[data-page='women'] #styleLinks {
+  margin: 0 auto 40px;
+}
+.hanger img {
+  object-position: center top;
+}
+@media (max-width: 700px) {
+  .scenes .room img,
+  .scenes .portrait img {
+    object-position: 50% top !important;
+    height: 70%;
+  }
+  .room {
+    background: #190b06;
+  }
+  .scenes:after,
+  .tour .scenes:after {
+    background: linear-gradient(#18060340, transparent 23%, #17060026 36%, #190b06 69%);
+  }
+  .hero-copy .pill {
+    font-size: 13px;
+    padding: 5px 5px 5px 14px;
+  }
+  .wedding-links {
+    gap: 16px;
+  }
+  .wedding-links .link {
+    font-size: 12px;
+  }
+}
+
+/* Reserve space for the floating navigation above the models. */
+.scenes .room img,
+.scenes .portrait img {
+  position: relative;
+  top: clamp(12px, calc(115px - 4.7vw), 60px);
+  mask-image: linear-gradient(transparent, black 8%);
+}
+.scenes .portrait img {
+  top: clamp(10px, calc(100px - 5vw), 42px);
+}
+.scenes .room {
+  background: #200f09;
+}
+@media (max-width: 700px) {
+  .scenes .room img,
+  .scenes .portrait img {
+    top: 40px;
+  }
+}
+.face b {
+  top: 6%;
+  left: 6%;
+  width: 70%;
+  text-align: left;
+  line-height: 1.05;
+  font-size: calc(var(--cw) * 0.111);
+}
+.face img {
+  height: 65%;
+  bottom: 11%;
+}
+.browse-all {
+  display: inline-block;
 }
