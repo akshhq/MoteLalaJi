@@ -13,7 +13,6 @@ const pages = {
   muse: 'The Muse',
   bridal: 'Weddings',
   film: 'Muse Film',
-  reels: 'Reels',
   wishlist: 'Wishlist',
   store: 'Visit the Store',
 };
@@ -80,7 +79,7 @@ document.querySelector('footer').innerHTML = `
   <div><h2>From everyday wear<br>to wedding days.</h2><img src="${root}assets/images/brand/logo.webp" alt="Mote Lala Ji" loading="lazy"></div>
   <div class="footLinks">
     <div><h3>Catalogue</h3>${links(['men', 'women', 'collections', 'bridal', 'silks', 'archive'])}</div>
-    <div><h3>Explore</h3>${links(['looks', 'muse', 'film', 'reels', 'wishlist'])}</div>
+    <div><h3>Explore</h3>${links(['looks', 'muse', 'film'])}<a href="${page === 'index' ? '' : root}#muse">Reels</a>${links(['wishlist'])}</div>
     <div id="address">
       <h3><a href="${route('store')}">Visit the store</a></h3>
       ${external(maps, shop.address)}${telephone}${socialLink}

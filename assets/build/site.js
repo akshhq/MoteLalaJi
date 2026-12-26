@@ -11,7 +11,6 @@ const routes = {
   "muse": "lookbook/",
   "bridal": "collections/weddings/",
   "film": "lookbook/film/",
-  "reels": "lookbook/reels/",
   "wishlist": "wishlist/",
   "store": "store/"
 };
@@ -32,7 +31,6 @@ const pages = {
   muse: 'The Muse',
   bridal: 'Weddings',
   film: 'Muse Film',
-  reels: 'Reels',
   wishlist: 'Wishlist',
   store: 'Visit the Store',
 };
@@ -99,7 +97,7 @@ document.querySelector('footer').innerHTML = `
   <div><h2>From everyday wear<br>to wedding days.</h2><img src="${root}assets/images/brand/logo.webp" alt="Mote Lala Ji" loading="lazy"></div>
   <div class="footLinks">
     <div><h3>Catalogue</h3>${links(['men', 'women', 'collections', 'bridal', 'silks', 'archive'])}</div>
-    <div><h3>Explore</h3>${links(['looks', 'muse', 'film', 'reels', 'wishlist'])}</div>
+    <div><h3>Explore</h3>${links(['looks', 'muse', 'film'])}<a href="${page === 'index' ? '' : root}#muse">Reels</a>${links(['wishlist'])}</div>
     <div id="address">
       <h3><a href="${route('store')}">Visit the store</a></h3>
       ${external(maps, shop.address)}${telephone}${socialLink}
@@ -514,6 +512,25 @@ $('.symbols').insertAdjacentHTML(
   'beforeend',
   '<defs><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.37H.06V.31H.13C.1 .13 .4 .15 .5 0C.6 .15 .9 .13 .87 .31H.94V.37H1V1Z"/></clipPath></defs>',
 );
+
+const categoryGrid = $('.category-grid');
+if (categoryGrid) {
+  const groups = new Map();
+  for (const piece of sectionProducts) {
+    const folder = categoryPath(piece);
+    if (!groups.has(folder)) groups.set(folder, []);
+    groups.get(folder).push(piece);
+  }
+  categoryGrid.innerHTML = Array.from(groups, ([folder, pieces], index) => {
+    const cover = pieces.find((p) => p.story) || pieces.find((p) => p.color) || pieces[0];
+    const view = cover.story ? 'story' : cover.color ? 'styled' : 'front';
+    return `<a class="category-card" data-kind="${cover.kind}" href="${root}products/${folder}/">
+      <img class="cover-${view}" src="${source(cover, view)}" alt="" loading="${index < 2 ? 'eager' : 'lazy'}">
+      <div><h2>${categoryName(cover)}</h2><span>${pieces.length} ${pieces.length === 1 ? 'piece' : 'pieces'}</span></div>
+      ${svg('up')}
+    </a>`;
+  }).join('');
+}
 
 if ($('.arches'))
   deferImages(
@@ -1005,11 +1022,7 @@ if (page === 'product') {
 
 /* src/js/events.js */
 const menu = () =>
-  openPanel(
-    'drawer',
-    'Explore',
-    `<h2>Explore</h2><nav>${links(Object.keys(pages).filter((key) => key !== 'reels'))}</nav>${socialLink}`,
-  );
+  openPanel('drawer', 'Explore', `<h2>Explore</h2><nav>${links(Object.keys(pages))}</nav>${socialLink}`);
 
 addEventListener('resize', () => {
   Object.values(strips).forEach((s) => {

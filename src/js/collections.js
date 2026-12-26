@@ -3,6 +3,25 @@ $('.symbols').insertAdjacentHTML(
   '<defs><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.37H.06V.31H.13C.1 .13 .4 .15 .5 0C.6 .15 .9 .13 .87 .31H.94V.37H1V1Z"/></clipPath></defs>',
 );
 
+const categoryGrid = $('.category-grid');
+if (categoryGrid) {
+  const groups = new Map();
+  for (const piece of sectionProducts) {
+    const folder = categoryPath(piece);
+    if (!groups.has(folder)) groups.set(folder, []);
+    groups.get(folder).push(piece);
+  }
+  categoryGrid.innerHTML = Array.from(groups, ([folder, pieces], index) => {
+    const cover = pieces.find((p) => p.story) || pieces.find((p) => p.color) || pieces[0];
+    const view = cover.story ? 'story' : cover.color ? 'styled' : 'front';
+    return `<a class="category-card" data-kind="${cover.kind}" href="${root}products/${folder}/">
+      <img class="cover-${view}" src="${source(cover, view)}" alt="" loading="${index < 2 ? 'eager' : 'lazy'}">
+      <div><h2>${categoryName(cover)}</h2><span>${pieces.length} ${pieces.length === 1 ? 'piece' : 'pieces'}</span></div>
+      ${svg('up')}
+    </a>`;
+  }).join('');
+}
+
 if ($('.arches'))
   deferImages(
     $('.arches'),

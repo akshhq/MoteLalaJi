@@ -1333,6 +1333,147 @@ input {
 }
 
 /* src/css/collections.css */
+.all-pieces {
+  padding-block: 6px;
+  color: var(--wine);
+  font-weight: 750;
+}
+.category-grid {
+  --gap: clamp(12px, 1.5vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin-top: clamp(24px, 2.6vw, 48px);
+}
+.category-card {
+  flex: 1 1 21%;
+  min-width: 0;
+  height: clamp(300px, 27vw, 540px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(125deg, #b49175, #f4dbc0 38%, #bf997a 80%);
+  color: white;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: clamp(16px, 1.55vw, 32px);
+}
+.category-card img,
+.category-card::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.category-card img {
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.65s var(--ease);
+}
+.category-card[data-kind='Trousers'] img {
+  object-position: center bottom;
+}
+.category-card .cover-styled {
+  height: 165%;
+  object-fit: contain;
+  top: 4%;
+}
+.category-card .cover-front {
+  height: 77%;
+  padding: 6% 10% 0;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 10px 8px #491d1844);
+}
+.category-card::after {
+  content: '';
+  background: linear-gradient(transparent 45%, #23100a38 62%, #1e0c09e6);
+}
+.category-card h2 {
+  font-size: clamp(22px, 2vw, 40px);
+  letter-spacing: -0.035em;
+  margin-bottom: 4px;
+}
+.category-card span {
+  color: #ffe6c5;
+  font-size: 13px;
+}
+.category-card svg {
+  margin-bottom: 4px;
+  transition: transform 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .category-card:hover img {
+    transform: scale(1.045);
+  }
+  .category-card:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+@media (min-width: 1100px) {
+  .category-grid:has(> :last-child:nth-child(5)) .category-card {
+    flex-basis: 17%;
+  }
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  .category-grid:has(> :last-child:nth-child(5)) .category-card {
+    flex-basis: 28%;
+  }
+  .category-card h2 {
+    font-size: clamp(18px, 2.2vw, 22px);
+  }
+  .category-card {
+    height: 30vw;
+    padding: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .category-card {
+    flex-basis: 44%;
+    height: clamp(184px, 57vw, 340px);
+    max-width: none;
+    border-radius: 14px;
+    padding: clamp(10px, 3.3vw, 18px);
+  }
+  .category-card h2 {
+    font-size: clamp(16px, 4.7vw, 25px);
+  }
+  .category-card span,
+  .all-pieces {
+    font-size: 12px;
+  }
+  .category-card svg {
+    width: 16px;
+    height: 16px;
+  }
+  .category-card:last-child:nth-child(odd) {
+    height: clamp(150px, 46vw, 260px);
+  }
+  .category-card:last-child:nth-child(odd) img {
+    left: 19%;
+    width: 81%;
+    object-position: 65% top;
+    mask-image: linear-gradient(90deg, transparent, black 40%);
+  }
+  .category-card:last-child:nth-child(odd)::after {
+    background: linear-gradient(55deg, #32120cf7, #4a201c8a 35%, transparent 63%);
+  }
+  .category-card:last-child:nth-child(odd) svg {
+    position: absolute;
+    top: 15%;
+  }
+}
+@media (max-width: 380px) {
+  .department + #silks h2 {
+    font-size: 25px;
+  }
+}
+.department + #silks {
+  padding-top: 24px;
+}
 .arches {
   display: flex;
   gap: 3vw;
@@ -1705,9 +1846,8 @@ aside h3 {
     font-size: 11px;
   }
 }
-[data-page='men'] #styleLinks,
-[data-page='women'] #styleLinks {
-  margin: 0 auto 40px;
+#all-pieces #styleLinks {
+  margin: 26px auto 40px;
 }
 
 /* src/css/media.css */

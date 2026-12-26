@@ -14,18 +14,18 @@ The committed site runs on a static web server. Start one from the repository ro
 | --- | --- |
 | [index.html](index.html) | Homepage, showroom, archive, collection preview, wedding collection and reels |
 | [collections/](collections/index.html) | Collections with search and filters |
-| [collections/men/](collections/men/index.html) and [collections/women/](collections/women/index.html) | Department galleries |
+| [collections/men/](collections/men/index.html) and [collections/women/](collections/women/index.html) | Image links to category galleries, featured looks and all pieces |
 | [collections/weddings/](collections/weddings/index.html) | Bridal and groom collections |
 | [collections/silks/](collections/silks/index.html) and [collections/archive/](collections/archive/index.html) | Silk selection and archive |
 | [lookbook/](lookbook/index.html) | The Muse |
-| [lookbook/looks/](lookbook/looks/index.html), [lookbook/film/](lookbook/film/index.html), [lookbook/reels/](lookbook/reels/index.html) | Try the Look, film and Instagram reels |
+| [lookbook/looks/](lookbook/looks/index.html), [lookbook/film/](lookbook/film/index.html) | Try the Look and film |
 | [products/men/suits/](products/men/suits/index.html) and [products/women/sarees/](products/women/sarees/index.html) | Category galleries generated from the catalogue |
 | [products/women/sarees/ruby.html](products/women/sarees/ruby.html) | Example product page |
 | [wishlist/](wishlist/index.html) and [store/](store/index.html) | Saved pieces, contact details, store map and directions |
 
 ## Where to edit
 
-- [data/catalog.js](data/catalog.js) holds shop details, shared garment families and individual pieces. [data/reels.json](data/reels.json) supplies both reel galleries.
+- [data/catalog.js](data/catalog.js) holds shop details, shared garment families and individual pieces. [data/reels.json](data/reels.json) supplies the [homepage Instagram section](index.html#muse).
 - [data/routes.json](data/routes.json) maps page keys to folders. When moving a section, update its route, its static links and its asset paths. Page keys match the HTML `data-page` attribute.
 - [src/js/](src/js/) and [src/css/](src/css/) group browser code by feature. Start with `frame` for navigation and the footer, `showroom` for the opening animation, `rail` for filters and hangers, and `product` for piece details. The rotation viewer lives in `src/js/spin.js`.
 - [assets/images/products/](assets/images/products/) mirrors the department and category folders in `products/`, then groups photos by product ID. Brand images, showroom visuals and video posters each have a separate folder in `assets/images/`. Fonts, audio and videos live in `assets/fonts/`, `assets/audio/` and `assets/videos/`.

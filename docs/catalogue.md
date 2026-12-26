@@ -12,7 +12,7 @@ Edit [data/catalog.js](../data/catalog.js) as the single source of product and c
 
 ## Folder names
 
-Each family uses its `kind` as the category by default. Silk sarees and half sarees share the Sarees category. To group other kinds together, give those families the same `category` label. Folder names are lowercase, with spaces replaced by hyphens. The build creates new category galleries automatically.
+Each family uses its `kind` as the category by default. Silk sarees and half sarees share the Sarees category. To group other kinds together, give those families the same `category` label. Folder names are lowercase, with spaces replaced by hyphens. The build creates new category galleries automatically. Each category appears once at the top of its department page. The first piece with a story portrait supplies the cover. If no portrait is available, the page uses a styled image or a front view. The order follows the collection rail.
 
 | Department | Current category folders |
 | --- | --- |

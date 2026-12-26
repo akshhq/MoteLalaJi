@@ -46,6 +46,8 @@ output('assets/build/site.css', banner + bundle('css', styles));
 
 // Pages publishes the old URLs via Jekyll permalinks. Keep search filters and anchors.
 const redirects = new Map();
+redirects.set('reels.html', './#muse');
+redirects.set('lookbook/reels/index.html', '../../#muse');
 for (const [key, route] of Object.entries(routes)) {
   if (key !== 'index') redirects.set((key === 'collections' ? 'rack' : key) + '.html', route);
 }
@@ -64,6 +66,7 @@ if (fs.existsSync(productRedirects)) {
   }
 }
 for (const [file, route] of redirects) {
+  const [destination, anchor] = route.split('#');
   output(
     'redirects/' + file,
     `---
@@ -74,7 +77,7 @@ permalink: /${file}
   <meta charset="utf-8">
   <title>Page moved · Mote Lala Ji</title>
   <link rel="canonical" href="${route}">
-  <script>location.replace("${route}" + location.search + location.hash)</script>
+  <script>location.replace("${destination}" + location.search + ${anchor ? JSON.stringify('#' + anchor) : 'location.hash'})</script>
   <noscript><meta http-equiv="refresh" content="0; url=${route}"></noscript>
   <a href="${route}">Continue to Mote Lala Ji</a>
 </html>
@@ -97,8 +100,11 @@ if (!process.exitCode) {
   for (const route of Object.values(routes)) checkLinks(route + 'index.html');
   for (const file of pages.keys()) checkLinks(file);
   for (const [file, route] of redirects) {
-    const target = path.join(root, path.dirname(file), route, route.endsWith('/') ? 'index.html' : '');
+    const [destination, anchor] = route.split('#');
+    const target = path.join(root, path.dirname(file), destination, destination.endsWith('/') ? 'index.html' : '');
     if (!fs.existsSync(target)) throw Error('Broken redirect for ' + file);
+    if (anchor && !fs.readFileSync(target, 'utf8').includes(`id="${anchor}"`))
+      throw Error('Missing anchor for ' + file);
   }
   checkLinks('assets/build/site.css');
   console.log(check ? 'Static site verified.' : 'Static site built and verified.');

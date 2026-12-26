@@ -1,9 +1,5 @@
 const menu = () =>
-  openPanel(
-    'drawer',
-    'Explore',
-    `<h2>Explore</h2><nav>${links(Object.keys(pages).filter((key) => key !== 'reels'))}</nav>${socialLink}`,
-  );
+  openPanel('drawer', 'Explore', `<h2>Explore</h2><nav>${links(Object.keys(pages))}</nav>${socialLink}`);
 
 addEventListener('resize', () => {
   Object.values(strips).forEach((s) => {

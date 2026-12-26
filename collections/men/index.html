@@ -6,7 +6,7 @@
     <title>Menswear · Mote Lala Ji — Aggarwal Saree Emporium, Delhi</title>
     <meta
       name="description"
-      content="Explore men's suits, sherwanis and linen, and women's sarees, lehengas and dresses at Aggarwal Saree Emporium in Jahangirpuri, Delhi."
+      content="Browse suits, sherwanis, kurta sets, blazers, trousers, shirts and bandhgalas at Mote Lala Ji in Delhi."
     />
     <meta name="theme-color" content="#42141b" />
     <link rel="icon" href="../../assets/images/brand/mark.png" />
@@ -18,17 +18,26 @@
   <body data-page="men">
     <header></header>
     <main id="main">
+      <section class="block department" aria-labelledby="departmentTitle">
+        <small>Browse by category</small>
+        <div class="heading">
+          <h1 class="title" id="departmentTitle">For <em>Men</em></h1>
+          <a class="link all-pieces" href="#all-pieces">All menswear ↓</a>
+        </div>
+        <div class="category-grid"></div>
+      </section>
       <section id="silks" class="block">
         <div class="heading">
-          <h1 class="title">For <em>Men</em></h1>
+          <h2>Featured <em>looks</em></h2>
           <div class="controls" id="silkNav"></div>
         </div>
         <div class="fan" data-strip="silk" aria-label="Menswear looks"></div>
       </section>
-      <div class="block featured">
+      <section class="block featured" id="all-pieces">
+        <h2>All <em>menswear</em></h2>
         <div id="styleLinks"></div>
         <div class="gallery" data-list="department"></div>
-      </div>
+      </section>
     </main>
     <footer></footer>
     <dialog aria-label="Catalogue"></dialog>
