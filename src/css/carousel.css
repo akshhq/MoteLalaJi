@@ -1,0 +1,330 @@
+[data-strip] {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+  perspective: 1200px;
+}
+[data-strip] > div {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transition:
+    transform 0.68s var(--ease),
+    opacity 0.42s,
+    filter 0.5s;
+  transform: translate(-50%, -50%) translateX(var(--x)) translateY(var(--y, 0%)) rotate(var(--r, 0deg))
+    rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+}
+[data-strip].dragging > div {
+  transition: none;
+}
+[data-strip] button {
+  touch-action: pan-y pinch-zoom;
+}
+.stage {
+  height: clamp(340px, 34vw, 590px);
+  margin: 15px 0;
+  overflow: clip;
+}
+.stage > div {
+  width: 30%;
+  height: 95%;
+}
+.stage button,
+.stage img,
+.bridal button,
+.reels button {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.stage img {
+  filter: drop-shadow(2px 7px 4px #7133001f);
+}
+.fan,
+.reels,
+.bridal {
+  margin-inline: calc(-1 * var(--pad));
+}
+.fan {
+  --cw: clamp(215px, 18.5vw, 375px);
+  height: calc(var(--cw) * 1.88);
+  margin-top: 10px;
+}
+.fan > div {
+  width: var(--cw);
+  aspect-ratio: 0.66;
+}
+.card {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: 18px;
+  color: white;
+  box-shadow: 0 16px 30px #30160d29;
+  transition: transform 0.35s var(--ease);
+  background: linear-gradient(160deg, #fff1, transparent 52%, #24050030), var(--c);
+  transform: rotateY(var(--tilt, 0deg)) translateY(var(--lift, 0));
+  transform-style: preserve-3d;
+}
+.card:before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 12px;
+  border: 1px solid #ffffff47;
+  pointer-events: none;
+}
+.card .face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.face b {
+  position: absolute;
+  top: 8%;
+  left: 4%;
+  width: 92%;
+  font:
+    400 calc(var(--cw) * 0.17)/1 Anton,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  text-shadow: 0 2px 5px #0001;
+}
+.face img {
+  position: absolute;
+  bottom: 7%;
+  left: 12%;
+  width: 76%;
+  height: 73%;
+  object-fit: contain;
+  filter: drop-shadow(3px 9px 6px #17050041);
+  transition: transform 0.5s var(--ease);
+}
+.face strong {
+  position: absolute;
+  bottom: 5%;
+  left: 7%;
+}
+.card .round {
+  position: absolute;
+  right: 5%;
+  border: 1px solid white;
+}
+.card .save {
+  top: 4%;
+  background: white;
+  color: #5b0713;
+  width: 34px;
+}
+@media (hover: hover) {
+  .card:hover {
+    --lift: -13px;
+  }
+  .card:hover img {
+    transform: scale(1.06);
+  }
+}
+.bridal {
+  --cw: clamp(195px, 22vw, 410px);
+  height: calc(var(--cw) * 1.53);
+  margin-top: 20px;
+}
+.bridal > div {
+  width: var(--cw);
+  aspect-ratio: 0.74;
+}
+.bridal button {
+  border-radius: 60vw 60vw 0 0;
+  border: 2px solid transparent;
+}
+.bridal .current button {
+  border-color: var(--gold);
+}
+#brideInfo h3 {
+  font-size: clamp(24px, 2.2vw, 42px);
+}
+#brideInfo p {
+  margin: 5px auto 17px;
+}
+#brideInfo strong {
+  color: var(--wine);
+}
+@media (max-width: 1000px) {
+  .stage {
+    height: 430px;
+  }
+}
+@media (max-width: 700px) {
+  .stage {
+    margin: 18px calc(-1 * var(--pad));
+    height: clamp(280px, 86vw, 420px);
+  }
+  .stage > div {
+    width: 45%;
+  }
+  .fan {
+    --cw: clamp(184px, 53vw, 238px);
+  }
+  .bridal {
+    --cw: 52vw;
+  }
+}
+.card {
+  transform: perspective(760px) rotateX(var(--pitch, 0deg)) rotateY(var(--tilt, 0deg)) translateY(var(--lift, 0));
+}
+.face b {
+  width: 86%;
+  left: 7%;
+  font-size: calc(var(--cw) * 0.182);
+  top: 9%;
+  line-height: 0.95;
+  overflow-wrap: normal;
+  word-spacing: var(--cw);
+}
+.face img {
+  height: 69%;
+  bottom: 10%;
+  width: 84%;
+  left: 8%;
+}
+.card .save {
+  top: 3%;
+  right: 4%;
+  width: clamp(26px, 2.3vw, 40px);
+}
+.card .save svg {
+  width: 56%;
+}
+.card .face strong {
+  font-size: clamp(12px, 1vw, 19px);
+}
+.edit {
+  --cw: clamp(210px, 21vw, 360px);
+  height: calc(var(--cw) * 1.98);
+}
+.edit article {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: white;
+  background: #3f0d09;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px #26090532;
+}
+.edit .editView {
+  box-shadow: none;
+  color: white;
+}
+.edit .editView span {
+  padding-bottom: 25%;
+}
+.edit .round {
+  position: absolute;
+  right: 5%;
+  top: 4%;
+  height: auto;
+  width: 36px;
+  border-radius: 50%;
+  background: #fffd;
+  color: var(--wine);
+}
+.editRow {
+  position: absolute;
+  bottom: 4%;
+  left: 6%;
+  width: 88%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(13px, 1vw, 19px);
+}
+.editRow a {
+  width: auto;
+  padding: 8px 10px;
+  background: white;
+  color: #170c0c;
+  font-size: 12px;
+  font-weight: 800;
+}
+.edit-actions {
+  margin-bottom: 9vw;
+}
+.edit-actions .white {
+  border-color: var(--line);
+}
+@media (max-width: 700px) {
+  .edit {
+    --cw: 57vw;
+  }
+  .edit-actions {
+    margin-bottom: 80px;
+  }
+  .edit-actions .pill {
+    gap: 8px;
+    font-size: 12px;
+    padding: 6px 7px 6px 13px;
+  }
+  .edit-actions i {
+    width: 26px;
+  }
+}
+.face {
+  text-align: center;
+}
+.face strong {
+  bottom: 3%;
+  font-weight: 700;
+}
+.face img {
+  bottom: 11%;
+}
+.editRow a {
+  border-radius: 32px;
+  display: inline-flex;
+}
+.edit-actions,
+.film {
+  margin-bottom: 20px;
+}
+#brideInfo p {
+  max-width: 560px;
+}
+.wedding-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+}
+.wedding-links .link,
+.browse-all {
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .wedding-links {
+    gap: 16px;
+  }
+  .wedding-links .link {
+    font-size: 12px;
+  }
+}
+.face b {
+  top: 6%;
+  left: 6%;
+  width: 70%;
+  text-align: left;
+  line-height: 1.05;
+  font-size: calc(var(--cw) * 0.111);
+}
+.face img {
+  height: 65%;
+  bottom: 11%;
+}

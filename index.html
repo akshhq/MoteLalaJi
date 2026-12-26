@@ -9,8 +9,8 @@
       content="Explore men's suits, sherwanis and linen, and women's sarees, lehengas and dresses at Aggarwal Saree Emporium in Jahangirpuri, Delhi."
     />
     <meta name="theme-color" content="#42141b" />
-    <link rel="icon" href="assets/mark.png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="assets/images/brand/mark.png" />
+    <link rel="stylesheet" href="assets/build/site.css" />
     <script>
       try {
         if (!sessionStorage.entered && !location.hash && !navigator.connection?.saveData)
@@ -18,22 +18,21 @@
         sessionStorage.entered = 1;
       } catch {}
     </script>
-    <script defer src="catalog.js"></script>
-    <script defer src="frame.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="data/catalog.js"></script>
+    <script defer src="assets/build/site.js"></script>
   </head>
   <body data-page="index">
     <header></header>
     <main id="main">
-      <div class="curtain" aria-hidden="true"><i></i><i></i><img src="assets/wordmark.webp" alt="" /></div>
+      <div class="curtain" aria-hidden="true"><i></i><i></i><img src="assets/images/brand/wordmark.webp" alt="" /></div>
       <div class="journey" id="home">
         <div class="pinned">
           <section class="hero" aria-label="Showroom">
             <div class="scenes">
               <picture class="room"
-                ><source media="(max-width:700px)" srcset="assets/campaign-mobile.webp" />
+                ><source media="(max-width:700px)" srcset="assets/images/showroom/campaign-mobile.webp" />
                 <img
-                  src="assets/campaign.webp"
+                  src="assets/images/showroom/campaign.webp"
                   alt="An ivory sherwani and a red silk saree under carved arches"
                   fetchpriority="high"
               /></picture>
@@ -46,12 +45,12 @@
               <h1>Dressed for<br />each other.</h1>
               <p>Explore suits, sherwanis, sarees and dresses for weddings, festive nights and everyday wear.</p>
               <div class="hero-actions">
-                <a href="men.html" class="pill"
+                <a href="collections/men/" class="pill"
                   >Menswear
                   <i
                     ><svg><use href="#up" /></svg></i
                 ></a>
-                <a href="women.html" class="pill white"
+                <a href="collections/women/" class="pill white"
                   >Womenswear
                   <i
                     ><svg><use href="#up" /></svg></i
@@ -87,8 +86,8 @@
         <small>The wedding collection</small>
         <h2 class="title">For the bride <em>&amp; groom</em></h2>
         <div class="wedding-links">
-          <a class="link" href="rack.html?style=Bridal">Bridal collection ↗</a
-          ><a class="link" href="rack.html?style=Groom">Groom collection ↗</a>
+          <a class="link" href="collections/?style=Bridal">Bridal collection ↗</a
+          ><a class="link" href="collections/?style=Groom">Groom collection ↗</a>
         </div>
         <div class="bridal" data-strip="bride" aria-label="Wedding outfits for women and men"></div>
         <div id="brideInfo"></div>

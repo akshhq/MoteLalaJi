@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/instagram/**'
+      - 'scripts/instagram/**'
       - '.github/workflows/instagram.yml'
 
 concurrency:
@@ -40,11 +40,11 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            .github/instagram
-            assets/instagram
-            assets/media/film.webp
-            catalog.js
-            reels.json
+            scripts/instagram
+            assets/images/instagram
+            assets/images/posters/film.webp
+            data/catalog.js
+            data/reels.json
           sparse-checkout-cone-mode: false
       - name: Check thumbnail tools
         if: steps.auth.outputs.ready == 'true' || github.event_name != 'schedule'
@@ -55,18 +55,18 @@ jobs:
           fi
       - name: Test with sample media
         if: github.event_name != 'schedule'
-        run: node --test .github/instagram/sync.test.cjs
+        run: node --test scripts/instagram/sync.test.cjs
       - name: Read authorized reels
         if: steps.auth.outputs.ready == 'true'
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-        run: node .github/instagram/sync.cjs
+        run: node scripts/instagram/sync.cjs
       - name: Update feed and request Pages build
         if: steps.auth.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- reels.json assets/instagram
+          git add -- data/reels.json assets/images/instagram
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -102,12 +102,12 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            .github/instagram
-            catalog.js
+            scripts/instagram
+            data/catalog.js
           sparse-checkout-cone-mode: false
       - name: Refresh eligible Instagram token
         if: steps.enabled.outputs.yes == 'true'
         env:
           GH_TOKEN: ${{ secrets.INSTAGRAM_SECRET_WRITER }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-        run: node .github/instagram/renew.cjs
+        run: node scripts/instagram/renew.cjs

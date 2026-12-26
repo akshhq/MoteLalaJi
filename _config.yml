@@ -1,0 +1,9 @@
+# Only the public catalogue and the legacy URL redirects belong on GitHub Pages.
+exclude:
+  - src/
+  - scripts/
+  - docs/
+  - originals/
+  - dist/
+  - README.md
+  - data/routes.json

@@ -1,5 +1,6 @@
-Mote-Lala-Ji-hosting.zip
-logo.png
+/dist/
+/originals/
+/_site/
 node_modules/
 .DS_Store
 Thumbs.db

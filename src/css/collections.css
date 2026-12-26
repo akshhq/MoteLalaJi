@@ -1,0 +1,376 @@
+.arches {
+  display: flex;
+  gap: 3vw;
+  justify-content: center;
+  padding-top: 65px;
+}
+.arches a {
+  width: 13%;
+  position: relative;
+  transition: transform 0.5s var(--ease);
+}
+.arches a:hover {
+  transform: translateY(-12px);
+}
+.arches b {
+  display: block;
+  font-size: clamp(10px, 0.85vw, 15px);
+  margin-top: 15px;
+}
+.arches div {
+  position: relative;
+  filter: drop-shadow(0 13px 12px #6b471734);
+}
+.arches img,
+.arches div:before {
+  aspect-ratio: 0.6;
+  width: 100%;
+  object-fit: cover;
+  clip-path: url(#arch);
+}
+.arches div:before {
+  content: '';
+  position: absolute;
+  background: linear-gradient(115deg, #a86a15, #ffdc87, #905915);
+  inset: 0;
+  transform: scale(1.034);
+}
+.arches div:after {
+  content: '♦';
+  color: #c58a35;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 21px;
+}
+#looks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 480px);
+  gap: 4%;
+  align-items: center;
+}
+.look-left {
+  min-width: 0;
+}
+aside {
+  border-left: 1px solid var(--line);
+  padding-left: 9%;
+}
+aside h3 {
+  margin-bottom: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.row .product {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+.row img {
+  width: 60px;
+  height: 68px;
+  object-fit: contain;
+  padding: 4px;
+  background: #faf7f3;
+  border-radius: 6px;
+}
+.row strong,
+.row span {
+  display: block;
+}
+.row span {
+  font-size: 12px;
+  color: #7b6b62;
+}
+.row .round {
+  border: none;
+  width: 32px;
+}
+.row svg {
+  width: 17px;
+}
+#pieces .pill,
+.drawer .pill {
+  width: 100%;
+  justify-content: space-between;
+}
+.chip {
+  font-size: 12px;
+  padding: 8px 14px;
+  margin: 2px;
+}
+@media (max-width: 1150px) {
+  .arches {
+    gap: 2%;
+  }
+  .arches a {
+    width: 15%;
+  }
+  #looks {
+    gap: 2%;
+  }
+  aside {
+    padding-left: 5%;
+  }
+}
+@media (max-width: 1000px) {
+  #looks {
+    display: block;
+  }
+  aside {
+    padding: 24px 0 0;
+    border: 0;
+  }
+  #pieces {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 22px;
+  }
+  #pieces .pill {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 700px) {
+  .arches,
+  .filters {
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    justify-content: start;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    scroll-snap-type: x proximity;
+  }
+  .arches {
+    padding-block: 46px 15px;
+    gap: 6vw;
+  }
+  .arches a {
+    flex: 0 0 39%;
+    scroll-snap-align: center;
+  }
+  #pieces {
+    display: block;
+  }
+  #pieces .row img {
+    height: 50px;
+  }
+  #pieces .row {
+    padding: 7px 0;
+  }
+  .row {
+    gap: 6px;
+  }
+  .chip {
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 380px) {
+  .row img {
+    width: 45px;
+  }
+  .row .product {
+    gap: 6px;
+  }
+}
+.styling {
+  width: min(1010px, 96vw);
+  padding: 36px;
+  grid-template-columns: 1fr 40%;
+  gap: 20px;
+}
+.styling[open] {
+  display: grid;
+}
+.styling aside {
+  margin-top: 16px;
+}
+.model {
+  text-align: center;
+}
+.model > div {
+  position: relative;
+  height: min(68vh, 620px);
+  margin: 20px auto;
+  width: fit-content;
+}
+.model img {
+  height: 100%;
+  object-fit: contain;
+}
+.spot {
+  position: absolute;
+  width: 23px;
+  height: 23px;
+  border: 6px solid #fff;
+  background: var(--wine);
+  border-radius: 100%;
+  box-shadow: 0 0 0 6px #ffffff61;
+  transform: translate(-50%, -50%);
+  transition: box-shadow 0.35s;
+}
+.spot span {
+  display: none;
+  position: absolute;
+  top: -10px;
+  left: 22px;
+  background: white;
+  border-radius: 18px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  font-size: 12px;
+  box-shadow: 0 4px 15px #0001;
+}
+.spot:hover,
+.spot:focus-visible {
+  box-shadow: 0 0 0 10px #ffffff61;
+  z-index: 1;
+}
+.spot:hover span,
+.spot:focus-visible span {
+  display: block;
+}
+@media (max-width: 780px) {
+  .styling[open] {
+    display: block;
+    padding: 24px 14px;
+  }
+  .model > div {
+    height: 42dvh;
+  }
+  .styling .row {
+    padding: 7px 0;
+  }
+  .styling .row img {
+    height: 46px;
+  }
+  .styling aside {
+    padding-top: 0;
+  }
+}
+#styleLinks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+#styleLinks .chip {
+  padding: 13px 18px;
+  font-size: 15px;
+}
+#styleLinks svg {
+  margin-left: 7px;
+  width: 15px;
+}
+.chip:hover {
+  color: var(--wine);
+  border-color: var(--wine);
+}
+#pieces .pill {
+  margin-top: 15px;
+}
+.row .product {
+  font-size: 15px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px clamp(14px, 2vw, 36px);
+  margin-top: 36px;
+  text-align: left;
+}
+.tile {
+  position: relative;
+  min-width: 0;
+}
+.tile a > div,
+.piece-photo {
+  background: radial-gradient(ellipse at 50% 36%, #fffdf9, #f5eee5);
+  overflow: hidden;
+  border-radius: 18px;
+}
+.tile a > div {
+  aspect-ratio: 0.81;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+.tile img {
+  width: 84%;
+  height: 88%;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 7px #411e0f1c);
+  transition: transform 0.55s var(--ease);
+}
+.tile a:hover img {
+  transform: scale(1.05);
+}
+.tile .save {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: white;
+  color: var(--wine);
+}
+.tile span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #79584c;
+}
+.tile h3 {
+  font-size: clamp(18px, 1.6vw, 28px);
+  line-height: 1.25;
+  margin-top: 3px;
+}
+#wishlist {
+  margin-top: 20px;
+}
+#wishlist > p + .pill {
+  margin-top: 24px;
+}
+#results {
+  margin-top: 54px;
+}
+@media (max-width: 1000px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 25px;
+  }
+  .tile .save {
+    width: 34px;
+    right: 6px;
+    top: 6px;
+  }
+  .tile .save svg {
+    width: 17px;
+  }
+  .tile a > div {
+    margin-bottom: 8px;
+  }
+  .tile h3 {
+    font-size: 17px;
+  }
+  .tile span {
+    font-size: 11px;
+  }
+}
+[data-page='men'] #styleLinks,
+[data-page='women'] #styleLinks {
+  margin: 0 auto 40px;
+}
