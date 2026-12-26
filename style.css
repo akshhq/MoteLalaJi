@@ -291,7 +291,10 @@ nav a.active {
   background: #ffffff36;
   color: white;
 }
-.actions b:not(:empty) {
+#savedCount:empty {
+  display: none;
+}
+#savedCount {
   text-align: center;
   font-weight: 800;
   position: absolute;
@@ -1081,9 +1084,28 @@ footer img {
   max-width: 310px;
   gap: 9px;
 }
+.footLinks > div:not(#address) {
+  flex-shrink: 0;
+}
 .footLinks h3 {
   color: var(--gold);
   margin-bottom: 5px;
+}
+.store-map {
+  display: block;
+  width: 100%;
+  height: 260px;
+  background: #faf4eb;
+  border: 1px solid #eabe7280;
+  border-radius: 16px;
+  scroll-margin-top: 24px;
+}
+.footLinks .store-map {
+  width: 35%;
+}
+#storeInfo .store-map {
+  margin-top: 24px;
+  height: clamp(280px, 22vw, 400px);
 }
 footer a:hover,
 footer button:hover,
@@ -1262,6 +1284,13 @@ dialog h2 {
   }
 }
 @media (max-width: 1000px) {
+  .footLinks {
+    flex-wrap: wrap;
+  }
+  .footLinks .store-map {
+    width: 100%;
+    grid-column: 1 / -1;
+  }
   header {
     width: 92%;
     padding: 9px 12px 9px 23px;

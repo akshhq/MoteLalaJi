@@ -26,7 +26,11 @@ const links = (keys) =>
     .join('');
 const instagram = `https://www.instagram.com/${shop.instagram}/?hl=en`;
 const phone = '+' + shop.phone.replace(/^(..)(.....)(.....)$/, '$1 $2 $3');
-const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(shop.address);
+const mapQuery = encodeURIComponent(shop.address);
+const maps = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
+const storeMap = `<iframe class="store-map" id="store-map" title="Google Maps location of ${shop.name}"
+  src="https://www.google.com/maps?q=${mapQuery}&amp;z=17&amp;output=embed"
+  loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
 const external = (href, text, cls = '') =>
   `<a href="${href}" target="_blank" rel="noopener" class="${cls}">${text}</a>`;
 const svg = (name) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
@@ -64,7 +68,7 @@ document.body.insertAdjacentHTML(
 );
 document.querySelector('header').innerHTML = `
   <a href="${root}index.html" aria-label="Mote Lala Ji home" class="brand"><img src="${root}assets/wordmark.webp" alt="Mote Lala Ji, Aggarwal Saree Emporium"></a>
-  <nav aria-label="Main navigation">${links(['index', 'men', 'women', 'rack', 'bridal', 'looks', 'reels'])}</nav>
+  <nav aria-label="Main navigation">${links(['index', 'men', 'women', 'rack', 'bridal', 'looks'])}</nav>
   <div class="actions">
     <a class="round" href="${root}wishlist.html" aria-label="Wishlist">${svg('heart')}<b id="savedCount"></b></a>
     <a class="round" href="${instagram}" target="_blank" rel="noopener" aria-label="Instagram @${shop.instagram}">${svg('instagram')}</a>
@@ -76,7 +80,12 @@ document.querySelector('footer').innerHTML = `
   <div class="footLinks">
     <div><h3>Collection</h3>${links(['men', 'women', 'rack', 'bridal', 'silks', 'archive'])}</div>
     <div><h3>Explore</h3>${links(['looks', 'muse', 'film', 'reels', 'wishlist'])}</div>
-    <div id="address"><h3><a href="${root}store.html">Visit the store</a></h3>${external(maps, shop.address)}${telephone}${socialLink}</div>
+    <div id="address">
+      <h3><a href="${root}store.html">Visit the store</a></h3>
+      ${external(maps, shop.address)}${telephone}${socialLink}
+      ${page === 'store' ? '<a href="#store-map">View store map ↑</a>' : ''}
+    </div>
+    ${page === 'store' ? '' : storeMap}
   </div>
   <div><span>© Mote Lala Ji · Sample catalogue</span><a href="#top">Back to top ↑</a></div>`;
 

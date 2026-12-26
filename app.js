@@ -42,7 +42,11 @@ const rackPath = (filter) => root + 'rack.html?style=' + encodeURIComponent(filt
 const productLink = (p, label = 'View piece') =>
   `<a class="pill" href="${pathFor(p)}">${label}<i>${svg('up')}</i></a>`;
 const menu = () =>
-  openPanel('drawer', 'Explore', `<h2>Explore</h2><nav>${links(Object.keys(pages))}</nav>${socialLink}`);
+  openPanel(
+    'drawer',
+    'Explore',
+    `<h2>Explore</h2><nav>${links(Object.keys(pages).filter((key) => key !== 'reels'))}</nav>${socialLink}`,
+  );
 let timer;
 function notify(message) {
   const el = $('#toast');
@@ -253,7 +257,7 @@ function wishlist() {
 }
 if ($('#storeInfo'))
   $('#storeInfo').innerHTML =
-    `<p>${shop.address}</p>${shop.hours ? '<p>' + shop.hours + '</p>' : ''}<div class="contact">${telephone}${socialLink}</div>${external(maps, 'Get directions ↗', 'pill')}`;
+    `<p>${shop.address}</p>${shop.hours ? '<p>' + shop.hours + '</p>' : ''}<div class="contact">${telephone}${socialLink}</div>${external(maps, 'Get directions ↗', 'pill')}${storeMap}`;
 if (page === 'wishlist') wishlist();
 if ($('[data-list]')) {
   const list = page === 'bridal' ? wedding : sectionProducts;
