@@ -9,14 +9,14 @@ if ($('.arches'))
     shop.moods
       .map(
         ([label, id, filter]) =>
-          `<a href="${rackPath(filter)}"><div>${img(source(byId[id], 'arch'))}</div><b>${label}</b></a>`,
+          `<a href="${collectionsPath(filter)}"><div>${img(source(byId[id], 'arch'))}</div><b>${label}</b></a>`,
       )
       .join(''),
   );
 if ($('#styleLinks'))
   $('#styleLinks').innerHTML = shop.families
     .filter((f) => !department || (f.department || 'Women') === department)
-    .map((f) => `<a class="chip" href="${rackPath(f.style)}">${f.style} ${svg('up')}</a>`)
+    .map((f) => `<a class="chip" href="${collectionsPath(f.style)}">${f.style} ${svg('up')}</a>`)
     .join('');
 
 function lookItems(p) {
@@ -47,7 +47,12 @@ function gallery(list) {
 }
 
 if ($('[data-list]')) {
-  const list = page === 'bridal' ? wedding : sectionProducts;
+  const category = document.body.dataset.category;
+  const list = category
+    ? products.filter((p) => categoryPath(p) === category)
+    : page === 'bridal'
+      ? wedding
+      : sectionProducts;
   deferImages($('[data-list]'), gallery(list));
 }
 

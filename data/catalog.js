@@ -1,5 +1,5 @@
 // Edit this file to update the store and every collection on the site.
-// Use stable, unique IDs. Image paths follow the ID.
+// Use stable, unique IDs. Pages and images share a department, category and ID.
 const shop = {
   name: 'Mote Lala Ji',
   address: 'Aggarwal Saree Emporium, C-54, C Block, Main Market, Jahangirpuri, Delhi, 110033',
@@ -301,7 +301,7 @@ function mixCollections(items) {
     rows.map((row) => row[i]).filter(Boolean),
   ).flat();
 }
-// Bring a variety of clothing to the first screen of the rack.
+// Bring a variety of clothing to the first screen of Collections.
 const railOrder = [
   'marine',
   'dulhan',
@@ -325,5 +325,14 @@ const products = [
   ...mixCollections(garments.filter((p) => !railOrder.includes(p.id))),
 ];
 
-// Shared by the browser, product template and asset checks.
-const productImagePath = (id, view) => `assets/images/products/${id}/${view}.webp`;
+// A family may set category to group several garment kinds under one folder.
+const categoryName = (p) => p.category || (['Silk sarees', 'Half sarees'].includes(p.kind) ? 'Sarees' : p.kind);
+const categoryPath = (p) => {
+  const slug = categoryName(p)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return p.department.toLowerCase() + '/' + slug;
+};
+const productPagePath = (p) => `products/${categoryPath(p)}/${p.id}.html`;
+const productImagePath = (p, view) => `assets/images/products/${categoryPath(p)}/${p.id}/${view}.webp`;

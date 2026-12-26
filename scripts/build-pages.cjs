@@ -1,7 +1,16 @@
 // Product pages are generated from the same catalogue used by the galleries.
 const fs = require('node:fs');
 const path = require('node:path');
-const { shop, products, productImagePath, hasSpin } = require('./check-catalog.cjs');
+const {
+  shop,
+  products,
+  categories,
+  categoryName,
+  categoryPath,
+  productPagePath,
+  productImagePath,
+  hasSpin,
+} = require('./check-catalog.cjs');
 if (process.exitCode) process.exit(process.exitCode);
 const routes = require('../data/routes.json');
 const { root, output, check } = require('./output.cjs');
@@ -15,6 +24,46 @@ function escape(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 }
+// Every category index and product is three levels below the site root.
+const base = '../../../';
+function head(title, description, spin = false) {
+  return `<!doctype html>
+${marker}
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>${title} | ${escape(shop.name)}</title>
+  <meta name="description" content="${description}">
+  <meta name="theme-color" content="#42141b">
+  <link rel="icon" href="${base}assets/images/brand/mark.png">
+  <link rel="stylesheet" href="${base}assets/build/site.css">
+  <script defer src="${base}data/catalog.js"></script>
+  <script defer src="${base}assets/build/site.js"></script>
+  ${spin ? `<script defer src="${base}assets/build/spin.js"></script>` : ''}
+</head>`;
+}
+const footer = `  <footer></footer>
+  <dialog aria-label="Catalogue"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
+`;
+function categoryFor(folder, label) {
+  const department = folder.split('/')[0];
+  const title = (department === 'men' ? 'Men' : 'Women') + '’s ' + escape(label);
+  return `${head(title, 'Explore ' + title + ' at Aggarwal Saree Emporium in Delhi.')}
+<body data-page="${department}" data-category="${folder}">
+  <header></header>
+  <main id="main">
+    <section class="block">
+      <small><a href="${base}${routes[department]}">← All ${department}swear</a></small>
+      <h1 class="title">${title}</h1>
+      <div class="gallery" data-list="category"></div>
+    </section>
+  </main>
+${footer}`;
+}
 function pageFor(p) {
   const name = escape(p.name),
     style = escape(p.style),
@@ -24,30 +73,16 @@ function pageFor(p) {
   if (p.color) views.push(['Styled', 'styled']);
   views.push(['Front', 'front']);
   views.push(['Back', 'back']);
-  const photo = (view) => '../' + productImagePath(p.id, view);
-  const group = products.filter((q) => q.kind === p.kind),
+  const photo = (view) => base + productImagePath(p, view);
+  const group = products.filter((q) => categoryPath(q) === categoryPath(p)),
     i = group.indexOf(p);
   const prev = group[(i + group.length - 1) % group.length],
     next = group[(i + 1) % group.length];
-  return `<!doctype html>
-${marker}
-<html lang="en-IN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>${name} · ${style} | ${escape(shop.name)}</title>
-  <meta name="description" content="${name} · ${style}. ${desc} Enquire with Aggarwal Saree Emporium in Delhi.">
-  <meta name="theme-color" content="#42141b">
-  <link rel="icon" href="../assets/images/brand/mark.png">
-  <link rel="stylesheet" href="../assets/build/site.css">
-  <script defer src="../data/catalog.js"></script>
-  <script defer src="../assets/build/site.js"></script>
-  ${spin ? '<script defer src="../assets/build/spin.js"></script>' : ''}
-</head>
+  return `${head(`${name} · ${style}`, `${name} · ${style}. ${desc} Enquire with Aggarwal Saree Emporium in Delhi.`, spin)}
 <body data-page="product" data-product="${p.id}">
   <header></header>
   <main id="main">
-    <div class="trail"><a href="../${routes[p.department.toLowerCase()]}">${p.department}</a><span>›</span><a href="../${routes.rack}?style=${encodeURIComponent(p.style)}">${style}</a><span>›</span>${name}</div>
+    <div class="trail"><a href="${base}${routes[p.department.toLowerCase()]}">${p.department}</a><span>›</span><a href="./">${escape(categoryName(p))}</a><span>›</span>${name}</div>
     <article class="piece">
       <div class="piece-photo">
         <div id="photoHeart"></div>
@@ -73,7 +108,7 @@ ${marker}
         ${views.length > 1 ? `<div class="views">${views.map(([view, image], pos) => `<button class="viewChoice" aria-pressed="${pos === 0}" data-image="${photo(image)}">${view}</button>`).join('')}</div>` : ''}
       </div>
       <div class="piece-copy">
-        <small>${style}</small>
+        <small><a href="${base}${routes.collections}?style=${encodeURIComponent(p.style)}">${style}</a></small>
         <h1 class="title">${name}</h1>
         <p>${desc}</p>
         <div class="piece-details">
@@ -82,7 +117,7 @@ ${marker}
           ${['Blouses', 'Half sarees'].includes(p.kind) ? `<div>Bust sizes (inches) <strong>${shop.blouseSizes.join(' · ')}</strong></div>` : ''}
           ${p.tags.length ? `<div>Collection <strong>${p.tags.map(escape).join(' · ')}</strong></div>` : ''}
         </div>
-        <div class="piece-actions"><div id="heartControl"></div>${p.color ? `<a href="../${routes.looks}?look=${p.id}" class="link">See the full look ↗</a>` : ''}</div>
+        <div class="piece-actions"><div id="heartControl"></div>${p.color ? `<a href="${base}${routes.looks}?look=${p.id}" class="link">See the full look ↗</a>` : ''}</div>
         <h3>Enquire about this piece</h3>
         <p>Quote ${p.id.toUpperCase()} for price and availability.</p>
         <div id="enquiries"></div>
@@ -92,20 +127,22 @@ ${marker}
     <div class="siblings"><a href="${prev.id}.html">← ${escape(prev.name)}</a><a href="${next.id}.html">${escape(next.name)} →</a></div>
     <section class="block featured"><h2>Similar <em>pieces</em></h2><div class="gallery" id="related"></div></section>
   </main>
-  <footer></footer>
-  <dialog aria-label="Catalogue"></dialog>
-  <div id="toast" role="status"></div>
-</body>
-</html>
-`;
+${footer}`;
 }
-const current = new Set(products.map((p) => p.id + '.html'));
-for (const file of fs.readdirSync(dir)) {
-  if (!file.endsWith('.html') || current.has(file)) continue;
+
+const pages = new Map();
+for (const [folder, label] of categories)
+  pages.set('products/' + folder + '/index.html', categoryFor(folder, label));
+for (const p of products) pages.set(productPagePath(p), pageFor(p));
+
+// Only remove stale pages carrying our generator marker.
+for (const file of fs.readdirSync(dir, { recursive: true })) {
+  if (!file.endsWith('.html') || pages.has('products/' + file.split(path.sep).join('/'))) continue;
   const target = path.join(dir, file);
   if (!fs.readFileSync(target, 'utf8').startsWith('<!doctype html>\n' + marker)) continue;
   if (check) throw Error('Stale product page: ' + file);
   fs.unlinkSync(target);
 }
-for (const p of products) output('products/' + p.id + '.html', pageFor(p).replace(/^[ \t]+$/gm, ''));
-console.log(current.size + ' product pages processed.');
+for (const [file, content] of pages) output(file, content.replace(/^[ \t]+$/gm, ''));
+console.log(products.length + ' product pages and ' + categories.size + ' category galleries processed.');
+module.exports = { products, productPagePath, pages };

@@ -7,7 +7,7 @@ const routes = {
   "women": "collections/women/",
   "looks": "lookbook/looks/",
   "silks": "collections/silks/",
-  "rack": "collections/",
+  "collections": "collections/",
   "muse": "lookbook/",
   "bridal": "collections/weddings/",
   "film": "lookbook/film/",
@@ -28,7 +28,7 @@ const pages = {
   women: 'Women',
   looks: 'Try the Look',
   silks: 'Pick a Silk',
-  rack: 'The Rack',
+  collections: 'Collections',
   muse: 'The Muse',
   bridal: 'Weddings',
   film: 'Muse Film',
@@ -36,7 +36,7 @@ const pages = {
   wishlist: 'Wishlist',
   store: 'Visit the Store',
 };
-const activePage = { product: 'rack', film: 'muse' }[page] || page;
+const activePage = { product: 'collections', film: 'muse' }[page] || page;
 const links = (keys) =>
   keys
     .map(
@@ -88,7 +88,7 @@ document.body.insertAdjacentHTML(
 );
 document.querySelector('header').innerHTML = `
   <a href="${route('index')}" aria-label="Mote Lala Ji home" class="brand"><img src="${root}assets/images/brand/wordmark.webp" alt="Mote Lala Ji, Aggarwal Saree Emporium"></a>
-  <nav aria-label="Main navigation">${links(['index', 'men', 'women', 'rack', 'bridal', 'looks'])}</nav>
+  <nav aria-label="Main navigation">${links(['index', 'men', 'women', 'collections', 'bridal', 'looks'])}</nav>
   <div class="actions">
     <a class="round" href="${route('wishlist')}" aria-label="Wishlist">${svg('heart')}<b id="savedCount"></b></a>
     <a class="round" href="${instagram}" target="_blank" rel="noopener" aria-label="Instagram @${shop.instagram}">${svg('instagram')}</a>
@@ -98,7 +98,7 @@ document.querySelector('header').innerHTML = `
 document.querySelector('footer').innerHTML = `
   <div><h2>From everyday wear<br>to wedding days.</h2><img src="${root}assets/images/brand/logo.webp" alt="Mote Lala Ji" loading="lazy"></div>
   <div class="footLinks">
-    <div><h3>Collection</h3>${links(['men', 'women', 'rack', 'bridal', 'silks', 'archive'])}</div>
+    <div><h3>Catalogue</h3>${links(['men', 'women', 'collections', 'bridal', 'silks', 'archive'])}</div>
     <div><h3>Explore</h3>${links(['looks', 'muse', 'film', 'reels', 'wishlist'])}</div>
     <div id="address">
       <h3><a href="${route('store')}">Visit the store</a></h3>
@@ -138,14 +138,14 @@ const round = (action, label, icon, cls = '') =>
   `<button class="round ${cls}" data-do="${action}" aria-label="${label}">${svg(icon)}</button>`;
 const arrows = (name, mid = '') =>
   round('prev:' + name, 'Previous', 'left') + mid + round('next:' + name, 'Next', 'right');
-const source = (p, view = 'front') => root + productImagePath(p.id, view);
+const source = (p, view = 'front') => root + productImagePath(p, view);
 const storySrc = (p, detail = false) => source(p, detail ? 'detail' : 'story');
 const img = (url, alt = '') => `<img src="${url}" loading="lazy" alt="${alt}" draggable="false">`;
 const wrap = (n, len) => ((n % len) + len) % len;
 const wa = (message) => 'https://wa.me/' + shop.phone + '?text=' + encodeURIComponent(message);
 
-const pathFor = (p) => root + 'products/' + p.id + '.html';
-const rackPath = (filter) => route('rack') + '?style=' + encodeURIComponent(filter);
+const pathFor = (p) => root + productPagePath(p);
+const collectionsPath = (filter) => route('collections') + '?style=' + encodeURIComponent(filter);
 const productLink = (p, label = 'View piece') =>
   `<a class="pill" href="${pathFor(p)}">${label}<i>${svg('up')}</i></a>`;
 
@@ -232,7 +232,7 @@ function wishlist() {
     ? `<p>Ask about availability by phone or send us your selection.</p>
     <div class="contact">${telephone}${external(wa('Hello ' + shop.name + ', could you tell me about these pieces?\n' + list.map((p) => p.name + ' · ' + p.id).join('\n')), 'Enquire on WhatsApp ↗', 'link')}${socialLink}</div>
     <div class="gallery">${gallery(list)}</div>`
-    : `<p>Tap the heart on a piece to save it here.</p><a class="pill" href="${route('rack')}">Browse the catalogue</a>`;
+    : `<p>Tap the heart on a piece to save it here.</p><a class="pill" href="${route('collections')}">Browse the catalogue</a>`;
 }
 
 if (page === 'wishlist') wishlist();
@@ -521,14 +521,14 @@ if ($('.arches'))
     shop.moods
       .map(
         ([label, id, filter]) =>
-          `<a href="${rackPath(filter)}"><div>${img(source(byId[id], 'arch'))}</div><b>${label}</b></a>`,
+          `<a href="${collectionsPath(filter)}"><div>${img(source(byId[id], 'arch'))}</div><b>${label}</b></a>`,
       )
       .join(''),
   );
 if ($('#styleLinks'))
   $('#styleLinks').innerHTML = shop.families
     .filter((f) => !department || (f.department || 'Women') === department)
-    .map((f) => `<a class="chip" href="${rackPath(f.style)}">${f.style} ${svg('up')}</a>`)
+    .map((f) => `<a class="chip" href="${collectionsPath(f.style)}">${f.style} ${svg('up')}</a>`)
     .join('');
 
 function lookItems(p) {
@@ -559,7 +559,12 @@ function gallery(list) {
 }
 
 if ($('[data-list]')) {
-  const list = page === 'bridal' ? wedding : sectionProducts;
+  const category = document.body.dataset.category;
+  const list = category
+    ? products.filter((p) => categoryPath(p) === category)
+    : page === 'bridal'
+      ? wedding
+      : sectionProducts;
   deferImages($('[data-list]'), gallery(list));
 }
 
@@ -764,11 +769,11 @@ function playStory(p) {
   label.textContent = p?.collection || '';
   const cta = p?.permalink
     ? external(p.permalink, 'View on Instagram ↗', 'pill')
-    : `<a class="pill" href="${route('rack')}">Explore the rack</a>`;
+    : `<a class="pill" href="${route('collections')}">Explore collections</a>`;
   openPanel(
     'story' + (p ? '' : ' wide'),
     p ? p.title : 'The Muse Film',
-    `<div class="visual"><video muted playsinline></video></div>${round('pause', 'Pause', 'pause', 'pause')}<button data-do="sound"></button><div class="caption">${p ? `<small>${label.innerHTML}</small>${caption.innerHTML}<div class="controls">${arrows('media', cta)}</div>` : `<a class="pill" href="${route('rack')}">Explore the collection</a>`}</div><div class="timebar"></div>`,
+    `<div class="visual"><video muted playsinline></video></div>${round('pause', 'Pause', 'pause', 'pause')}<button data-do="sound"></button><div class="caption">${p ? `<small>${label.innerHTML}</small>${caption.innerHTML}<div class="controls">${arrows('media', cta)}</div>` : `<a class="pill" href="${route('collections')}">Explore collections</a>`}</div><div class="timebar"></div>`,
   );
   video = $('.visual video');
   video.poster = p ? p.cover : root + 'assets/images/posters/film.webp';
@@ -801,17 +806,18 @@ function togglePlay() {
   audioState();
 }
 
-/* src/js/rack.js */
-const rackSection = document.getElementById('rack');
-if (rackSection) {
+/* src/js/rail.js */
+const collectionSection = document.getElementById('collections');
+if (collectionSection) {
+  if (location.hash === '#rack') location.replace('#collections');
   const homeRail = page === 'index';
   const titleTag = homeRail ? 'h2' : 'h1';
   const tools =
-    '<div class="filters"></div><div class="rack-tools"><label>' +
+    '<div class="filters"></div><div class="collection-tools"><label>' +
     svg('search') +
-    '<input type="search" placeholder="Search the rack" aria-label="Search the rack"/></label><select aria-label="Filter by style" id="styles"></select></div>';
-  rackSection.innerHTML = `<small>The collection</small>
- <${titleTag} class="title">On the <em>rack</em></${titleTag}>
+    '<input type="search" placeholder="Search items" aria-label="Search collections"/></label><select aria-label="Filter by style" id="styles"></select></div>';
+  collectionSection.innerHTML = `<small>Menswear &amp; womenswear</small>
+ <${titleTag} class="title"><em>Collections</em></${titleTag}>
  ${homeRail ? '' : tools}
  <div class="rail-window"><div class="rail"></div></div>
  <div class="controls" id="railNav"></div>
@@ -820,7 +826,7 @@ if (rackSection) {
 let filter = 'All pieces';
 const matches = (p, f) => f === 'All pieces' || [p.department, p.kind, p.style, ...p.tags].includes(f);
 const filters = ['All pieces', ...departments, 'Wedding', 'Formal', 'Festive', 'Everyday'];
-if (page === 'rack') {
+if (page === 'collections') {
   $('#styles').innerHTML =
     '<option value="">All styles</option>' +
     [...new Set(products.flatMap((p) => [p.style, p.kind, ...p.tags]))]
@@ -829,13 +835,13 @@ if (page === 'rack') {
       .join('');
 }
 function renderRail() {
-  const term = $('.rack-tools input').value.trim().toLowerCase();
+  const term = $('.collection-tools input').value.trim().toLowerCase();
   const words = term
     .replace(/['’]s\b/g, '')
     .replace(/\bpajama/g, 'pyjama')
     .split(/[\s-]+/)
     .filter(Boolean);
-  const rack = products.filter((p) => {
+  const items = products.filter((p) => {
     if (!matches(p, filter)) return false;
     if (!words.length) return true;
     const tokens = [p.name, p.department, p.kind, p.style, p.description, ...p.tags]
@@ -850,8 +856,8 @@ function renderRail() {
         `<button data-do="filter:${f}" class="${f === filter ? 'active' : ''}">${f}<span>${products.filter((p) => matches(p, f)).length}</span></button>`,
     )
     .join('');
-  showHangers(rack);
-  $('#results').innerHTML = gallery(rack);
+  showHangers(items);
+  $('#results').innerHTML = gallery(items);
   const url = new URL(location.href);
   if (filter === 'All pieces') url.searchParams.delete('style');
   else url.searchParams.set('style', filter);
@@ -859,9 +865,9 @@ function renderRail() {
   else url.searchParams.delete('q');
   if (location.protocol !== 'file:') history.replaceState(null, '', url);
 }
-function showHangers(rack) {
+function showHangers(items) {
   $('.rail').innerHTML =
-    rack
+    items
       .map(
         (p, i) =>
           `<a class="hanger" style="animation-delay:${Math.min(i, 10) * 32}ms" href="${pathFor(p)}">${img(source(p))}<span>${p.name} · ${p.style}</span></a>`,
@@ -872,8 +878,8 @@ function showHangers(rack) {
   $('#railNav').innerHTML = arrows(
     'rail',
     page === 'index'
-      ? `<a class="link browse-all" href="${route('rack')}">Full catalogue ↗</a>`
-      : `<span>${rack.length} ${rack.length === 1 ? 'piece' : 'pieces'}</span>`,
+      ? `<a class="link browse-all" href="${route('collections')}">View all collections ↗</a>`
+      : `<span>${items.length} ${items.length === 1 ? 'piece' : 'pieces'}</span>`,
   );
   railButtons();
 }
@@ -885,38 +891,38 @@ function railButtons() {
 function setFilter(f, query = '') {
   filter = f;
   $('#styles').value = [...$('#styles').options].some((opt) => opt.value === f) ? f : '';
-  $('.rack-tools input').value = query;
+  $('.collection-tools input').value = query;
   renderRail();
   const selected = $('.filters .active');
   if (selected) $('.filters').scrollLeft = selected.offsetLeft - 40;
 }
-if (rackSection) {
+if (collectionSection) {
   $('.rail-window').onscroll = railButtons;
-  const startRack = () => {
+  const startRail = () => {
     if (page === 'index') return showHangers(products);
-    $('.rack-tools input').oninput = renderRail;
+    $('.collection-tools input').oninput = renderRail;
     $('#styles').onchange = (e) => setFilter(e.target.value || 'All pieces');
     const params = new URLSearchParams(location.search);
     const initial = params.get('style');
     setFilter(products.some((p) => matches(p, initial)) ? initial : 'All pieces', params.get('q') || '');
   };
-  if (page === 'index' && location.hash !== '#rack' && 'IntersectionObserver' in window) {
+  if (page === 'index' && location.hash !== '#collections' && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        startRack();
+        startRail();
       },
       { rootMargin: '420px' },
     );
-    observer.observe(rackSection);
-  } else startRack();
+    observer.observe(collectionSection);
+  } else startRail();
 }
 
 /* src/js/product.js */
 if (page === 'product') {
   const product = byId[document.body.dataset.product];
-  const group = products.filter((p) => p.kind === product.kind && p.id !== product.id);
+  const group = products.filter((p) => categoryPath(p) === categoryPath(product) && p.id !== product.id);
   group.sort((a, b) => Number(b.style === product.style) - Number(a.style === product.style));
   $('#related').innerHTML = gallery(group.slice(0, 4));
   $('#photoHeart').innerHTML = save(product);

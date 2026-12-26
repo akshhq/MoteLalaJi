@@ -7,5 +7,5 @@
 
 # Review the sources, then regenerate these files with node scripts/build.cjs.
 assets/build/* linguist-generated=true
-products/*.html linguist-generated=true
-redirects/*.html linguist-generated=true
+products/**/*.html linguist-generated=true
+redirects/**/*.html linguist-generated=true

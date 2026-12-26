@@ -21,7 +21,7 @@ Each item needs a cover and either an Instagram permalink or a video. The title 
   {
     "title": "The groom edit",
     "collection": "Sherwanis",
-    "cover": "assets/images/products/maharaja/story.webp",
+    "cover": "assets/images/products/men/sherwanis/maharaja/story.webp",
     "video": "assets/videos/reel-6.mp4"
   }
 ]

@@ -9,7 +9,7 @@ const pages = {
   women: 'Women',
   looks: 'Try the Look',
   silks: 'Pick a Silk',
-  rack: 'The Rack',
+  collections: 'Collections',
   muse: 'The Muse',
   bridal: 'Weddings',
   film: 'Muse Film',
@@ -17,7 +17,7 @@ const pages = {
   wishlist: 'Wishlist',
   store: 'Visit the Store',
 };
-const activePage = { product: 'rack', film: 'muse' }[page] || page;
+const activePage = { product: 'collections', film: 'muse' }[page] || page;
 const links = (keys) =>
   keys
     .map(
@@ -69,7 +69,7 @@ document.body.insertAdjacentHTML(
 );
 document.querySelector('header').innerHTML = `
   <a href="${route('index')}" aria-label="Mote Lala Ji home" class="brand"><img src="${root}assets/images/brand/wordmark.webp" alt="Mote Lala Ji, Aggarwal Saree Emporium"></a>
-  <nav aria-label="Main navigation">${links(['index', 'men', 'women', 'rack', 'bridal', 'looks'])}</nav>
+  <nav aria-label="Main navigation">${links(['index', 'men', 'women', 'collections', 'bridal', 'looks'])}</nav>
   <div class="actions">
     <a class="round" href="${route('wishlist')}" aria-label="Wishlist">${svg('heart')}<b id="savedCount"></b></a>
     <a class="round" href="${instagram}" target="_blank" rel="noopener" aria-label="Instagram @${shop.instagram}">${svg('instagram')}</a>
@@ -79,7 +79,7 @@ document.querySelector('header').innerHTML = `
 document.querySelector('footer').innerHTML = `
   <div><h2>From everyday wear<br>to wedding days.</h2><img src="${root}assets/images/brand/logo.webp" alt="Mote Lala Ji" loading="lazy"></div>
   <div class="footLinks">
-    <div><h3>Collection</h3>${links(['men', 'women', 'rack', 'bridal', 'silks', 'archive'])}</div>
+    <div><h3>Catalogue</h3>${links(['men', 'women', 'collections', 'bridal', 'silks', 'archive'])}</div>
     <div><h3>Explore</h3>${links(['looks', 'muse', 'film', 'reels', 'wishlist'])}</div>
     <div id="address">
       <h3><a href="${route('store')}">Visit the store</a></h3>

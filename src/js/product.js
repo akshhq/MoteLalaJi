@@ -1,6 +1,6 @@
 if (page === 'product') {
   const product = byId[document.body.dataset.product];
-  const group = products.filter((p) => p.kind === product.kind && p.id !== product.id);
+  const group = products.filter((p) => categoryPath(p) === categoryPath(product) && p.id !== product.id);
   group.sort((a, b) => Number(b.style === product.style) - Number(a.style === product.style));
   $('#related').innerHTML = gallery(group.slice(0, 4));
   $('#photoHeart').innerHTML = save(product);

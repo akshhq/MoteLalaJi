@@ -226,7 +226,7 @@ nav,
 .hero-steps,
 .controls,
 .heading,
-.rack-tools {
+.collection-tools {
   display: flex;
   align-items: center;
 }
@@ -1158,9 +1158,9 @@ dialog h2 {
   }
 }
 
-/* src/css/rack.css */
+/* src/css/rail.css */
 .filters,
-.rack-tools {
+.collection-tools {
   display: flex;
   gap: 8px;
   justify-content: center;
@@ -1170,7 +1170,7 @@ dialog h2 {
   margin: 30px auto 20px;
 }
 .filters button,
-.rack-tools label,
+.collection-tools label,
 select,
 .chip {
   padding: 10px 16px;
@@ -1195,7 +1195,7 @@ select,
   border-radius: 20px;
   font-size: 11px;
 }
-.rack-tools label {
+.collection-tools label {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -1290,11 +1290,11 @@ input {
   .filters button {
     scroll-snap-align: center;
   }
-  .rack-tools {
+  .collection-tools {
     flex-wrap: nowrap;
   }
-  .rack-tools label,
-  .rack-tools select {
+  .collection-tools label,
+  .collection-tools select {
     min-width: 0;
     padding: 10px;
     width: 50%;
@@ -1312,17 +1312,17 @@ input {
   transform: translateY(-16px) translateZ(96px) rotateY(-8deg);
 }
 /* The full collection rail is shared between the landing page and the catalogue. */
-[data-page='index'] #rack {
+[data-page='index'] #collections {
   scroll-margin-top: 65px;
   padding-top: clamp(36px, 4vw, 70px);
 }
-[data-page='index'] #rack .rail-window {
+[data-page='index'] #collections .rail-window {
   padding-block: clamp(42px, 4vw, 65px) clamp(60px, 5vw, 80px);
 }
-[data-page='index'] #rack .rail {
+[data-page='index'] #collections .rail {
   --item: clamp(120px, min(13vw, 22vh), 250px);
 }
-[data-page='index'] #rack .rail-window {
+[data-page='index'] #collections .rail-window {
   padding-top: clamp(62px, 6vw, 102px);
 }
 .hanger img {

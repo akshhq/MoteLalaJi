@@ -57,7 +57,7 @@ function wishlist() {
     ? `<p>Ask about availability by phone or send us your selection.</p>
     <div class="contact">${telephone}${external(wa('Hello ' + shop.name + ', could you tell me about these pieces?\n' + list.map((p) => p.name + ' · ' + p.id).join('\n')), 'Enquire on WhatsApp ↗', 'link')}${socialLink}</div>
     <div class="gallery">${gallery(list)}</div>`
-    : `<p>Tap the heart on a piece to save it here.</p><a class="pill" href="${route('rack')}">Browse the catalogue</a>`;
+    : `<p>Tap the heart on a piece to save it here.</p><a class="pill" href="${route('collections')}">Browse the catalogue</a>`;
 }
 
 if (page === 'wishlist') wishlist();

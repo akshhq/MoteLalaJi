@@ -13,17 +13,17 @@ target.parent.mkdir(exist_ok=True)
 
 files = [root / "data/catalog.js", root / "data/reels.json"]
 files.extend(root / route / "index.html" for route in routes.values())
-files.extend((root / "products").glob("*.html"))
+files.extend((root / "products").rglob("*.html"))
 files.extend(p for p in (root / "assets").rglob("*") if p.is_file())
 
 temporary = target.with_suffix(".tmp")
 with ZipFile(temporary, "w", compression=ZIP_DEFLATED) as archive:
     for file in sorted(files):
         archive.write(file, file.relative_to(root).as_posix())
-    for key in routes:
-        if key != "index":
-            page = (root / "redirects" / (key + ".html")).read_bytes()
-            archive.writestr(key + ".html", page.split(b"---\n", 2)[2])
+    redirects = root / "redirects"
+    for file in sorted(redirects.rglob("*.html")):
+        page = file.read_bytes().split(b"---\n", 2)[2]
+        archive.writestr(file.relative_to(redirects).as_posix(), page)
 
 with ZipFile(temporary) as archive:
     failed = archive.testzip()

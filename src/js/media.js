@@ -128,11 +128,11 @@ function playStory(p) {
   label.textContent = p?.collection || '';
   const cta = p?.permalink
     ? external(p.permalink, 'View on Instagram ↗', 'pill')
-    : `<a class="pill" href="${route('rack')}">Explore the rack</a>`;
+    : `<a class="pill" href="${route('collections')}">Explore collections</a>`;
   openPanel(
     'story' + (p ? '' : ' wide'),
     p ? p.title : 'The Muse Film',
-    `<div class="visual"><video muted playsinline></video></div>${round('pause', 'Pause', 'pause', 'pause')}<button data-do="sound"></button><div class="caption">${p ? `<small>${label.innerHTML}</small>${caption.innerHTML}<div class="controls">${arrows('media', cta)}</div>` : `<a class="pill" href="${route('rack')}">Explore the collection</a>`}</div><div class="timebar"></div>`,
+    `<div class="visual"><video muted playsinline></video></div>${round('pause', 'Pause', 'pause', 'pause')}<button data-do="sound"></button><div class="caption">${p ? `<small>${label.innerHTML}</small>${caption.innerHTML}<div class="controls">${arrows('media', cta)}</div>` : `<a class="pill" href="${route('collections')}">Explore collections</a>`}</div><div class="timebar"></div>`,
   );
   video = $('.visual video');
   video.poster = p ? p.cover : root + 'assets/images/posters/film.webp';

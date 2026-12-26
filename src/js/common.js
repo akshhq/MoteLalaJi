@@ -20,14 +20,14 @@ const round = (action, label, icon, cls = '') =>
   `<button class="round ${cls}" data-do="${action}" aria-label="${label}">${svg(icon)}</button>`;
 const arrows = (name, mid = '') =>
   round('prev:' + name, 'Previous', 'left') + mid + round('next:' + name, 'Next', 'right');
-const source = (p, view = 'front') => root + productImagePath(p.id, view);
+const source = (p, view = 'front') => root + productImagePath(p, view);
 const storySrc = (p, detail = false) => source(p, detail ? 'detail' : 'story');
 const img = (url, alt = '') => `<img src="${url}" loading="lazy" alt="${alt}" draggable="false">`;
 const wrap = (n, len) => ((n % len) + len) % len;
 const wa = (message) => 'https://wa.me/' + shop.phone + '?text=' + encodeURIComponent(message);
 
-const pathFor = (p) => root + 'products/' + p.id + '.html';
-const rackPath = (filter) => route('rack') + '?style=' + encodeURIComponent(filter);
+const pathFor = (p) => root + productPagePath(p);
+const collectionsPath = (filter) => route('collections') + '?style=' + encodeURIComponent(filter);
 const productLink = (p, label = 'View piece') =>
   `<a class="pill" href="${pathFor(p)}">${label}<i>${svg('up')}</i></a>`;
 

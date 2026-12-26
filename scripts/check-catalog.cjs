@@ -3,9 +3,12 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const { root, read } = require('./output.cjs');
-const { shop, products, productImagePath } = vm.runInNewContext(
-  read('data/catalog.js') + '\n;({ shop, products, productImagePath })',
+const catalog = vm.runInNewContext(
+  read('data/catalog.js') +
+    '\n;({ shop, products, categoryName, categoryPath, productPagePath, productImagePath })',
 );
+const { shop, products, categoryName, categoryPath, productImagePath } = catalog;
+const categories = new Map();
 const ids = new Set();
 let checks = 0;
 const issues = [];
@@ -14,32 +17,39 @@ function asset(name) {
   if (!fs.existsSync(path.join(root, name))) issues.push('Missing ' + name);
 }
 function hasSpin(p) {
-  return Boolean(p.color && fs.existsSync(path.join(root, productImagePath(p.id, 'spin'))));
+  return Boolean(p.color && fs.existsSync(path.join(root, productImagePath(p, 'spin'))));
 }
 for (const p of products) {
-  if (!/^[a-z0-9-]+$/.test(p.id) || ids.has(p.id)) issues.push('Invalid or duplicate ID ' + p.id);
+  if (!/^[a-z0-9-]+$/.test(p.id) || p.id === 'index' || ids.has(p.id))
+    issues.push('Invalid, reserved or duplicate ID ' + p.id);
+  const folder = categoryPath(p);
+  if (!/^(men|women)\/[a-z0-9-]+$/.test(folder)) issues.push('Invalid category for ' + p.id);
+  if (categories.has(folder) && categories.get(folder) !== categoryName(p))
+    issues.push('Conflicting categories for ' + folder);
+  categories.set(folder, categoryName(p));
   ids.add(p.id);
   if (!p.name) issues.push('Missing product name for ' + p.id);
   if (p.kind === 'Silk sarees' && !products.some((q) => q.id === p.blouse && q.kind === 'Blouses'))
     issues.push('Missing matching blouse for ' + p.id);
   if (['Silk sarees', 'Half sarees'].includes(p.kind) && !p.color) issues.push('Missing card colour for ' + p.id);
-  asset(productImagePath(p.id, 'front'));
-  asset(productImagePath(p.id, 'back'));
+  asset(productImagePath(p, 'front'));
+  asset(productImagePath(p, 'back'));
   if (!['Men', 'Women'].includes(p.department)) issues.push('Missing department for ' + p.id);
   if (p.pair && !products.some((q) => q.id === p.pair && q.department === p.department))
     issues.push('Missing pairing for ' + p.id);
-  if (p.color) asset(productImagePath(p.id, 'styled'));
-  if (hasSpin(p)) asset(productImagePath(p.id, 'spin'));
+  if (p.color) asset(productImagePath(p, 'styled'));
+  if (hasSpin(p)) asset(productImagePath(p, 'spin'));
   if (p.story) {
-    asset(productImagePath(p.id, 'story'));
-    asset(productImagePath(p.id, 'detail'));
+    asset(productImagePath(p, 'story'));
+    asset(productImagePath(p, 'detail'));
   }
 }
 if (!/^\d{10,15}$/.test(shop.phone) || !/^[a-zA-Z0-9._]+$/.test(shop.instagram))
   issues.push('Check contact details');
 for (const [label, id, tag] of shop.moods) {
-  asset(productImagePath(id, 'arch'));
-  if (!products.some((p) => p.id === id && p.story)) issues.push('Check image for ' + label);
+  const item = products.find((p) => p.id === id && p.story);
+  if (item) asset(productImagePath(item, 'arch'));
+  else issues.push('Check image for ' + label);
   if (!products.some((p) => [p.style, p.kind, ...p.tags].includes(tag))) issues.push('Check filter for ' + label);
 }
 for (const reel of JSON.parse(read('data/reels.json'))) {
@@ -64,7 +74,7 @@ for (const file of [
   'fonts/anton.woff2',
 ])
   asset('assets/' + file);
-module.exports = { shop, products, productImagePath, hasSpin };
+module.exports = { ...catalog, categories, hasSpin };
 if (issues.length) {
   console.error(issues.join('\n'));
   process.exitCode = 1;
